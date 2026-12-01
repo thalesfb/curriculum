@@ -21,6 +21,9 @@ const roles: Record<string, Record<string, string>> = {
     es: 'Full Stack Data Engineer | Python & ML | Especialista DevOps',
   },
 };
+
+const heroTitleParts = roles['data-engineer'][lang].split('|').map((part) => part.trim());
+const [primaryTitle, ...specialties] = heroTitleParts;
 ---
 
 <section class="mx-auto flex max-w-[1440px] items-center gap-20 px-20 py-25 max-xl:gap-12 max-xl:px-12 max-md:flex-col-reverse max-md:gap-8 max-md:px-6 max-md:py-12 max-md:text-center" id="hero">
@@ -31,8 +34,17 @@ const roles: Record<string, Record<string, string>> = {
       </span>
     </div>
 
-    <h1 id="hero-title" class="mb-6 font-display text-5xl font-semibold leading-tight text-text-primary max-xl:text-4xl max-md:text-2xl max-md:leading-snug max-md:break-words">
-      {roles['data-engineer'][lang]}
+    <h1 id="hero-title" class="mb-6 font-display text-5xl font-semibold leading-tight tracking-[-0.035em] text-text-primary max-xl:text-4xl max-md:text-2xl max-md:leading-snug max-md:break-words">
+      <span class="block">{primaryTitle}</span>
+      {specialties.length > 0 && (
+        <span data-hero-specialties class="mt-5 flex flex-wrap gap-3 tracking-normal max-md:mt-4 max-md:justify-center">
+          {specialties.map((specialty) => (
+            <span class="inline-flex rounded-md border border-brand-green bg-bg-section-alt px-3 py-1.5 font-code text-sm font-medium uppercase tracking-wider text-text-secondary max-md:text-xs">
+              {specialty}
+            </span>
+          ))}
+        </span>
+      )}
     </h1>
 
     <p id="hero-description" class="mb-8 font-body text-xl font-semibold leading-relaxed text-text-secondary max-md:text-base max-md:font-normal">
