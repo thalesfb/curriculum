@@ -47,7 +47,7 @@ const repositoryUrl = (repo: string) => repo.startsWith('http') ? repo : `https:
 
 <section class="bg-bg-card py-20 max-md:py-12" id="projects">
   <div class="mx-auto max-w-[1440px] px-20 max-xl:px-12 max-md:px-6">
-    <h2 class="mb-12 text-center font-display text-4xl font-semibold text-text-primary max-md:text-3xl max-md:mb-8">{t('section.projects')}</h2>
+    <h2 class="section-heading mb-12 font-display text-4xl font-semibold text-text-primary max-md:text-3xl max-md:mb-8">{t('section.projects')}</h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
       {projects.map((project) => (
@@ -60,10 +60,10 @@ const repositoryUrl = (repo: string) => repo.startsWith('http') ? repo : `https:
           </p>
           {project.technologies && project.technologies.length > 0 && (
             <div class="flex flex-wrap gap-2">
-              {project.technologies.map((technology) => {
+              {project.technologies.map((technology, index) => {
                 const icon = iconFor(technology);
                 return (
-                  <span class="inline-flex items-center gap-1.5 rounded-md border border-text-primary bg-bg-section-alt px-3 py-1.5 font-code text-xs font-medium uppercase tracking-wider text-text-primary">
+                  <span class={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-code text-xs font-medium uppercase tracking-wider text-text-primary ${index === 0 ? 'border-brand-green bg-brand-green/10' : 'border-text-primary bg-bg-section-alt'}`}>
                     {icon && (
                       <span
                         class="inline-block h-3.5 w-3.5 shrink-0 bg-brand-green"
