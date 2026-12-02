@@ -154,18 +154,16 @@ describe('PR 3: Accessibility Improvements', () => {
     }
   });
 
-  it.skipIf(!hasBuild)('provides distinct, localized aria-labels for main, mobile, and footer navigation', () => {
+  it.skipIf(!hasBuild)('provides distinct, localized aria-labels for main and mobile navigation', () => {
     for (const lang of ['pt', 'en', 'es'] as const) {
       const html = decodeHtml(readFileSync(resolve(distDir, lang, 'index.html'), 'utf-8'));
       const mainLabel = ui[lang]['nav.main'];
       const mobileLabel = ui[lang]['nav.mobile'];
-      const footerLabel = ui[lang]['nav.footer'];
 
       expect(html).toContain(`aria-label="${mainLabel}"`);
       expect(html).toContain(`aria-label="${mobileLabel}"`);
-      expect(html).toContain(`aria-label="${footerLabel}"`);
 
-      expect(new Set([mainLabel, mobileLabel, footerLabel]).size).toBe(3);
+      expect(new Set([mainLabel, mobileLabel]).size).toBe(2);
     }
   });
 

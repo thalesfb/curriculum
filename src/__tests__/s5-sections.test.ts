@@ -133,17 +133,18 @@ describe('S5 sections - component architecture requirements', () => {
     expect(servSource).toContain('grid-cols-1');
   });
 
-  it('Lattes appears as social icon in Contact and text link in Footer, not separate line', () => {
+  it('Lattes appears only as a social icon in Contact, not in Footer', () => {
     const contactSource = readFileSync(resolve(root, 'src/components/Contact.astro'), 'utf-8');
     expect(contactSource).toMatch(/aria-label="Currículo Lattes"/);
     expect(contactSource).toContain('>L<');
 
     const footerSource = readFileSync(resolve(root, 'src/components/Footer.astro'), 'utf-8');
     expect(footerSource).not.toContain('initCarousels');
-    expect(footerSource).toContain('cvData.personal.lattes');
+    expect(footerSource).not.toContain('cvData.personal.lattes');
+    expect(footerSource).not.toContain('Lattes');
 
     const adr12 = readFileSync(resolve(root, 'docs/adr/0012-site-editorial-redesign.md'), 'utf-8');
-    expect(adr12).not.toMatch(/Incluir Lattes no contato,/);
+    expect(adr12).toMatch(/Incluir Lattes somente como ícone social.*não repetir o link no rodapé/);
   });
 });
 
@@ -178,14 +179,16 @@ describe('S5 sections - built output validation', () => {
       expect(html).toContain('aria-expanded="false"');
       expect(html).toContain('aria-controls="mobile-menu"');
 
-      // Lattes uma vez no contato (ícone) e no rodapé
+      // Lattes somente no contato (ícone)
       const contactStart = html.indexOf('id="contact"');
       const contactSection = html.slice(contactStart, html.indexOf('</section>', contactStart));
       expect(contactSection).toContain('aria-label="Currículo Lattes"');
       expect(contactSection).toContain('>L<');
+      expect(contactSection.match(/aria-label="Currículo Lattes"/g)).toHaveLength(1);
 
       const footerSection = html.slice(html.indexOf('<footer'));
-      expect(footerSection).toContain('http://lattes.cnpq.br/9042504768658064');
+      expect(footerSection).not.toContain('http://lattes.cnpq.br/9042504768658064');
+      expect(footerSection).not.toContain('Lattes');
     }
   });
 
