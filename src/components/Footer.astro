@@ -1,6 +1,5 @@
 ---
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
-import cvData from '../../data/cv.json';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -16,17 +15,6 @@ const waMsg = encodeURIComponent(whatsappMessages[lang]);
 <footer class="bg-bg-dark py-10 text-center text-sm text-text-inverse">
   <div class="mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-2 px-6">
     <p>{t('footer.rights')}</p>
-    <nav aria-label={t('nav.footer')}>
-      <a
-        href={cvData.personal.lattes}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-text-secondary hover:text-brand-green transition-colors underline underline-offset-2"
-        aria-label="Currículo Lattes"
-      >
-        Lattes
-      </a>
-    </nav>
   </div>
 </footer>
 

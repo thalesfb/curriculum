@@ -202,11 +202,17 @@ describe('build output validation', () => {
   });
 
 
-  it.skipIf(!hasBuild)('shows the Lattes profile link in every locale', () => {
+  it.skipIf(!hasBuild)('keeps the Lattes profile only among contact links in every locale', () => {
     for (const lang of ['pt', 'en', 'es']) {
       const html = decodeHtml(readFileSync(resolve(distDir, lang, 'index.html'), 'utf-8'));
-      expect(html).toContain('href="http://lattes.cnpq.br/9042504768658064"');
-      expect(html).toContain('>Lattes</a>');
+      const contactStart = html.indexOf('id="contact"');
+      const contactSection = html.slice(contactStart, html.indexOf('</section>', contactStart));
+      const footerSection = html.slice(html.indexOf('<footer'));
+
+      expect(contactSection).toContain('href="http://lattes.cnpq.br/9042504768658064"');
+      expect(contactSection.match(/aria-label="Currículo Lattes"/g)).toHaveLength(1);
+      expect(footerSection).not.toContain('http://lattes.cnpq.br/9042504768658064');
+      expect(footerSection).not.toContain('Lattes');
     }
   });
 

@@ -82,11 +82,9 @@ describe('ui.ts data integrity', () => {
       ui.es['nav.mobile'],
     ]).toEqual(['Navegação mobile', 'Mobile navigation', 'Navegación móvil']);
 
-    expect([
-      ui.pt['nav.footer'],
-      ui.en['nav.footer'],
-      ui.es['nav.footer'],
-    ]).toEqual(['Navegação do rodapé', 'Footer navigation', 'Navegación del pie de página']);
+    expect(ui.pt).not.toHaveProperty('nav.footer');
+    expect(ui.en).not.toHaveProperty('nav.footer');
+    expect(ui.es).not.toHaveProperty('nav.footer');
 
     expect([
       ui.pt['og.imageAlt'],
