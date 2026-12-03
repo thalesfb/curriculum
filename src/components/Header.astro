@@ -8,10 +8,10 @@ const translatePath = useTranslatedPath(lang);
 ---
 
 <header class="fixed top-0 left-0 right-0 z-100 border-b border-border-line bg-bg-card/90 backdrop-blur-sm">
-  <nav aria-label={t('nav.main')} class="mx-auto flex max-w-[1440px] items-center gap-6 px-20 py-4 max-xl:px-10 max-md:px-6">
+  <nav aria-label={t('nav.main')} class="mx-auto flex max-w-[1440px] items-center gap-6 px-20 py-4 max-xl:px-10 max-lg:py-3 max-md:px-6 max-md:py-2 max-sm:gap-3 max-sm:px-4">
     <a href={translatePath('/')} class="flex shrink-0 items-center gap-2.5">
       <img src="/logos/logo.svg" alt={t('site.logoAlt')} width="28" height="24">
-      <span class="font-display text-4xl font-semibold leading-none whitespace-nowrap max-md:text-base">ThalesFB</span>
+      <span class="font-display text-4xl font-semibold leading-none whitespace-nowrap max-lg:text-xl max-md:text-base">ThalesFB</span>
     </a>
 
     <!-- Desktop/Tablet nav links (gap-4 on tablet, gap-8 on xl+) -->
@@ -26,7 +26,7 @@ const translatePath = useTranslatedPath(lang);
 
     <!-- Desktop/Tablet actions -->
     <div class="hidden lg:flex shrink-0 items-center gap-3 xl:gap-6">
-      <button class="shrink-0" id="theme-toggle" aria-label={t('header.themeToggle')}>
+      <button class="flex h-10 shrink-0 items-center justify-center" id="theme-toggle" aria-label={t('header.themeToggle')}>
         <span class="theme-track block relative h-6 w-12 rounded-full bg-border-line transition-colors">
           <span class="theme-knob absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform"></span>
         </span>
@@ -34,9 +34,9 @@ const translatePath = useTranslatedPath(lang);
 
       <div class="flex shrink-0 items-center gap-1.5 text-xs xl:text-sm font-medium text-text-secondary">
         <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
-        <select class="bg-transparent text-text-secondary cursor-pointer" id="lang-selector" aria-label={t('header.languageSelect')}>
+        <select class="min-h-10 cursor-pointer bg-transparent text-text-secondary" id="lang-selector" aria-label={t('header.languageSelect')}>
           {Object.entries(languages).map(([code, label]) => (
-            <option value={code} selected={code === lang}>{code.toUpperCase()}</option>
+            <option class="bg-bg-card text-text-primary" value={code} selected={code === lang}>{code.toUpperCase()}</option>
           ))}
         </select>
       </div>
@@ -47,23 +47,23 @@ const translatePath = useTranslatedPath(lang);
     </div>
 
     <!-- Mobile/Tablet controls -->
-    <div class="ml-auto flex lg:hidden items-center gap-3">
-      <div id="mobile-controls" class="flex items-center gap-3">
-        <button class="shrink-0" id="theme-toggle-mobile" aria-label={t('header.themeToggle')}>
+    <div class="ml-auto flex items-center gap-3 max-sm:gap-2 lg:hidden">
+      <div id="mobile-controls" class="flex items-center gap-3 max-sm:gap-2">
+        <button class="flex h-10 min-w-12 shrink-0 items-center justify-center" id="theme-toggle-mobile" aria-label={t('header.themeToggle')}>
           <span class="theme-track block relative h-6 w-12 rounded-full bg-border-line transition-colors">
             <span class="theme-knob absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform"></span>
           </span>
         </button>
-        <div class="flex items-center gap-1 text-xs font-medium text-text-secondary">
+        <div class="flex min-h-10 items-center gap-1 text-xs font-medium text-text-secondary">
           <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
-          <select class="bg-transparent text-text-secondary cursor-pointer text-xs" id="lang-selector-mobile" aria-label={t('header.languageSelect')}>
+          <select class="min-h-10 cursor-pointer bg-transparent text-text-secondary text-xs" id="lang-selector-mobile" aria-label={t('header.languageSelect')}>
             {Object.entries(languages).map(([code, label]) => (
-              <option value={code} selected={code === lang}>{code.toUpperCase()}</option>
+              <option class="bg-bg-card text-text-primary" value={code} selected={code === lang}>{code.toUpperCase()}</option>
             ))}
           </select>
         </div>
       </div>
-      <button class="flex flex-col gap-1.5 p-1" id="hamburger" aria-label={t('header.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
+      <button class="flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5" id="hamburger" aria-label={t('header.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
         <span class="block h-0.5 w-5 rounded bg-text-secondary"></span>
         <span class="block h-0.5 w-5 rounded bg-text-secondary"></span>
         <span class="block h-0.5 w-5 rounded bg-text-secondary"></span>
@@ -73,11 +73,11 @@ const translatePath = useTranslatedPath(lang);
 </header>
 
 <!-- Mobile Menu: compact, semi-transparent, doesn't cover full screen -->
-<div id="mobile-menu" class="fixed top-0 left-0 right-0 z-200 hidden flex-col bg-bg-card/90 backdrop-blur-lg border-b border-border-line shadow-lg">
+<div id="mobile-menu" class="fixed top-0 left-0 right-0 z-200 hidden flex-col border-b border-border-line bg-bg-card/95 shadow-lg backdrop-blur-lg lg:hidden">
   <div class="flex items-center gap-2.5 px-6 py-4">
     <img src="/logos/logo.svg" alt={t('site.logoAlt')} width="28" height="24">
     <span class="flex-1 font-display text-base font-semibold leading-none">ThalesFB</span>
-    <button id="menu-close" aria-label={t('header.closeMenu')}>
+    <button id="menu-close" class="flex h-10 w-10 shrink-0 items-center justify-center" aria-label={t('header.closeMenu')}>
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
         <line x1="8" y1="8" x2="20" y2="20" stroke="currentColor" class="text-text-secondary" stroke-width="2" stroke-linecap="round"/>
         <line x1="20" y1="8" x2="8" y2="20" stroke="currentColor" class="text-text-secondary" stroke-width="2" stroke-linecap="round"/>
@@ -136,7 +136,33 @@ const translatePath = useTranslatedPath(lang);
   }
 
   hamburger?.addEventListener('click', openMenu);
-  menuClose?.addEventListener('click', closeMenu);
+  menuClose?.addEventListener('click', () => {
+    closeMenu();
+    hamburger?.focus();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && hamburger?.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      hamburger?.focus();
+    }
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    const target = event.target;
+    if (
+      target instanceof Node &&
+      hamburger?.getAttribute('aria-expanded') === 'true' &&
+      !mobileMenu?.contains(target) &&
+      !hamburger.contains(target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
+    if (event.matches) closeMenu();
+  });
 
   // Close menu on link click
   document.querySelectorAll('.mobile-link').forEach(link => {
