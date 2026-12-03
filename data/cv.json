@@ -1651,7 +1651,7 @@
       "description": {
         "pt": "Desenvolvimento de soluções de Business Intelligence, incluindo modelagem de dados, tratamento de dados no Power Query, e criação de dashboards avançados para análise de tendências e suporte executivo. Implementação de pipelines analíticos para Machine Learning (ML) e Deep Learning (DL) em ambientes reprodutíveis.",
         "en": "Development of Business Intelligence solutions, including data modeling, data processing in Power Query, and creation of advanced dashboards for trend analysis and executive support. Implementation of analytical pipelines for Machine Learning (ML) and Deep Learning (DL) in reproducible environments.",
-        "es": "Desarrollo de soluciones de Business Intelligence, incluyendo modelado de datos, tratamiento de datos en Power Query, y creación de dashboards avanzados para análisis de tendencias y soporte ejecutivo."
+        "es": "Desarrollo de soluciones de Business Intelligence, incluyendo modelado de datos, tratamiento de datos en Power Query y creación de dashboards avanzados para analizar tendencias y apoyar a la dirección. Implementación de pipelines analíticos de Machine Learning (ML) y Deep Learning (DL) en entornos reproducibles."
       }
     },
     {
@@ -1665,7 +1665,7 @@
       "description": {
         "pt": "Construção de APIs RESTful utilizando Python (Django REST Framework), com foco em Desenvolvimento Orientado a Testes (TDD) e testes unitários/de integração. Experiência em arquitetura back-end modular, incluindo Spring Boot/Java para sistemas de gestão.",
         "en": "Building RESTful APIs using Python (Django REST Framework), focused on Test-Driven Development (TDD) and unit/integration testing. Experience in modular back-end architecture, including Spring Boot/Java for management systems.",
-        "es": "Construcción de APIs RESTful utilizando Python (Django REST Framework), con enfoque en Desarrollo Orientado a Tests (TDD) y tests unitarios/de integración."
+        "es": "Construcción de APIs RESTful con Python (Django REST Framework), con enfoque en el desarrollo guiado por pruebas (TDD) y pruebas unitarias y de integración. Experiencia en arquitectura back-end modular, incluido Spring Boot/Java para sistemas de gestión."
       }
     },
     {
@@ -1678,8 +1678,8 @@
       },
       "description": {
         "pt": "Implementação de práticas de automação com Docker/Podman e configuração de servidores web (NGINX) como Proxy Reverso e API Gateway. Entrega de pipelines CI/CD e setup de observabilidade para redução de riscos técnicos e aceleração da entrega. Aplicação de automação industrial e otimização de processos.",
-        "en": "Implementation of automation practices with Docker/Podman and web server configuration (NGINX) as Reverse Proxy and API Gateway. Delivery of CI/CD pipelines and observability setup for reducing technical risks and accelerating delivery.",
-        "es": "Implementación de prácticas de automatización con Docker/Podman y configuración de servidores web (NGINX) como Proxy Reverso y API Gateway."
+        "en": "Implementation of automation practices with Docker/Podman and web server configuration (NGINX) as Reverse Proxy and API Gateway. Delivery of CI/CD pipelines and observability setup to reduce technical risks and accelerate delivery. Application of industrial automation and process optimization.",
+        "es": "Implementación de prácticas de automatización con Docker/Podman y configuración de servidores web (NGINX) como proxy inverso y API Gateway. Entrega de pipelines de CI/CD y configuración de observabilidad para reducir riesgos técnicos y acelerar la entrega. Aplicación de automatización industrial y optimización de procesos."
       }
     }
   ]

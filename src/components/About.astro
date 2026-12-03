@@ -68,8 +68,8 @@ const certificationItems = allCertificationItems
   .sort((a, b) => Number(b.pending) - Number(a.pending) || b.date.localeCompare(a.date));
 ---
 
-<section class="bg-bg-card py-20 max-md:py-12" id="about">
-  <div class="mx-auto max-w-[1440px] px-20 max-xl:px-12 max-md:px-6">
+<section class="bg-bg-card py-20 max-lg:py-16 max-md:py-12" id="about">
+  <div data-reveal class="mx-auto max-w-[1440px] px-20 max-xl:px-12 max-md:px-6">
     <h2 class="section-heading mb-12 font-display text-4xl font-semibold text-text-primary max-md:text-3xl max-md:mb-8">{t('section.about')}</h2>
 
     <div data-about-overview class="grid grid-cols-1 items-start gap-x-16 gap-y-12 max-md:gap-y-10 xl:grid-cols-[3fr_2fr]">

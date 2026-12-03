@@ -154,10 +154,28 @@ describe('S5 design tokens and local fonts', () => {
     expect(reducedMotion).toMatch(/transition:\s*none/);
   });
 
+  it('reveals grouped content only when motion is supported and respects reduced motion', () => {
+    expect(baseLayout).toMatch(/IntersectionObserver/);
+    expect(baseLayout).toMatch(/prefers-reduced-motion:\s*reduce/);
+    expect(globalCss).toMatch(/\.motion-ready\s+\[data-reveal\][^{]*\{[^}]*opacity:\s*0/s);
+    expect(globalCss).toMatch(/\.motion-ready\s+\[data-reveal\]\.is-visible\s*\{[^}]*opacity:\s*1/s);
+    expect(globalCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\[data-reveal\][^{]*\{[^}]*opacity:\s*1/s);
+    expect(hero).toContain('data-reveal="hero-copy"');
+    expect(hero).toContain('data-reveal="hero-portrait"');
+  });
+
+  it('keeps the floating contact action from covering the hero actions on compact screens', () => {
+    const footer = componentFiles.find(({ file }) => file === 'Footer.astro')?.source ?? '';
+    expect(hero).toContain('data-hero-actions');
+    expect(footer).toContain('data-contact-fab');
+    expect(baseLayout).toMatch(/IntersectionObserver[\s\S]*contactFab\.inert\s*=\s*isCovered/);
+    expect(globalCss).toMatch(/\[data-contact-fab\]\.is-obscured\s*\{[^}]*opacity:\s*0/s);
+  });
+
   it('allows the Hero title and actions to fit within a narrow mobile viewport', () => {
     const contentClasses = hero.match(/<div class="([^"]*)"[^>]*>\s*<div class="mb-4[\s\S]*?<\/div>/)?.[1] ?? '';
     const titleClasses = hero.match(/<h1 id="hero-title" class="([^"]*)"/)?.[1] ?? '';
-    const actionsClasses = hero.match(/<div class="([^"]*)">\s*<a href="#projects"/)?.[1] ?? '';
+    const actionsClasses = hero.match(/<div class="([^"]*)"[^>]*>\s*<a href="#projects"/)?.[1] ?? '';
     const actionLinks = [
       hero.match(/<a href="#projects" class="([^"]*)"/)?.[1],
       hero.match(/<a href=\{cvLinks\[lang\]\} download class="([^"]*)"/)?.[1],
@@ -165,7 +183,7 @@ describe('S5 design tokens and local fonts', () => {
     const mobileFixedWidths = [...hero.matchAll(/max-md:w-\[(\d+)px\]/g)].map(([, width]) => Number(width));
 
     expect(contentClasses).toContain('min-w-0');
-    expect(contentClasses).toContain('max-md:w-full');
+    expect(contentClasses).toContain('max-lg:w-full');
     expect(titleClasses).toContain('max-md:text-2xl');
     expect(titleClasses).toContain('max-md:break-words');
     expect(actionsClasses).toContain('max-md:flex-col');

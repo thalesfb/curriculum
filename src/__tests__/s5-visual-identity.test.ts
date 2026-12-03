@@ -46,6 +46,10 @@ describe('S5 visual identity refinements', () => {
     expect(source('src/styles/global.css')).toMatch(/\.section-heading::before[\s\S]*?var\(--color-brand-green\)/);
   });
 
+  it('keeps the three service cards on one row at XL widths', () => {
+    expect(source('src/components/Services.astro')).toContain('lg:col-start-2 xl:col-start-auto');
+  });
+
   it.skipIf(!hasBuild)('renders the refinements on all language routes', () => {
     for (const lang of ['pt', 'en', 'es']) {
       const html = readFileSync(resolve(dist, lang, 'index.html'), 'utf-8');
