@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "2.0.0",
-    "lastUpdated": "2026-11-19",
+    "lastUpdated": "2026-12-16",
     "languages": [
       "pt",
       "en",
@@ -1589,6 +1589,36 @@
         "management",
         "frontend"
       ]
+    },
+    {
+      "name": {
+        "pt": "Integração Indústria - IFC",
+        "en": "Industry–IFC Integration",
+        "es": "Integración Industria - IFC"
+      },
+      "provider": "Instituto Federal Catarinense (IFC)",
+      "providerByLanguage": {
+        "pt": "Extensão universitária · IFC",
+        "en": "University extension · IFC",
+        "es": "Extensión universitaria · IFC"
+      },
+      "hours": 70,
+      "period": {
+        "start": "2026-03",
+        "end": "2026-12"
+      },
+      "roles": [
+        "data-engineer",
+        "backend",
+        "devops",
+        "management",
+        "frontend"
+      ],
+      "description": {
+        "pt": "Integração Indústria - IFC: Transferência de Conhecimentos Teóricos e Práticos que Geram Inovação, Reduzem Custos e Otimizam Processos Industriais",
+        "en": "Industry–IFC Integration: Transfer of Theoretical and Practical Knowledge that Generates Innovation, Reduces Costs and Optimizes Industrial Processes",
+        "es": "Integración Industria - IFC: Transferencia de Conocimientos Teóricos y Prácticos que Generan Innovación, Reducen Costos y Optimizan Procesos Industriales"
+      }
     }
   ],
   "languages": [

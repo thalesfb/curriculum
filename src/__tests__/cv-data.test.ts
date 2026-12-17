@@ -446,4 +446,13 @@ describe('cv.json schema validation', () => {
     expect(tcc?.description.en).toContain('Capstone project (PTC) presented at IFC Videira; TCC in development, expected completion in DEC 2026.');
     expect(tcc?.description.es).toContain('Proyecto de TCC (PTC) presentado en IFC Videira; TCC en desarrollo, conclusión prevista para DIC 2026.');
   });
+
+  it('records participation in the 2026 IFC extension project', () => {
+    const extension = cvData.certifications.find(entry => entry.name.pt === 'Integração Indústria - IFC');
+    expect(extension).toMatchObject({
+      provider: 'Instituto Federal Catarinense (IFC)',
+      hours: 70,
+      period: { start: '2026-03', end: '2026-12' },
+    });
+  });
 });
