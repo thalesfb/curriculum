@@ -371,12 +371,12 @@ describe('cv.json schema validation', () => {
   });
 
   it('keeps the IFC capstone project title and translations', () => {
-    const project = cvData.projects.find(entry => entry.name === 'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais');
+    const project = cvData.projects.find(entry => entry.name === 'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente');
     expect(project?.repo).toBe('github.com/thalesfb/ccw');
     expect(project?.nameByLanguage).toEqual({
-      pt: 'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais',
-      en: 'Personalized Mathematics Teaching: Opportunities and Computational Techniques',
-      es: 'Enseñanza Personalizada de Matemáticas: Oportunidades y Técnicas Computacionales',
+      pt: 'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente',
+      en: 'Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation',
+      es: 'Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente',
     });
     expect(project?.supervision).toEqual({
       pt: 'Orientador: Rafael Zanin; coorientador: Manassés Ribeiro.',
@@ -448,11 +448,12 @@ describe('cv.json schema validation', () => {
     expect(JSON.stringify(cvData.certifications)).not.toMatch(/Não informado|Not specified|No especificado/);
   });
 
-  it('describes the IFC TCC as in progress with expected completion in December 2026', () => {
-    const tcc = cvData.projects.find(project => project.name === 'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais');
-    expect(tcc?.description.pt).toContain('Projeto de TCC (PTC) apresentado no IFC Videira; TCC em desenvolvimento, conclusão prevista em DEZ 2026.');
-    expect(tcc?.description.en).toContain('Capstone project (PTC) presented at IFC Videira; TCC in development, expected completion in DEC 2026.');
-    expect(tcc?.description.es).toContain('Proyecto de TCC (PTC) presentado en IFC Videira; TCC en desarrollo, conclusión prevista para DIC 2026.');
+  it('describes the defended IFC TCC without claiming classroom validation', () => {
+    const tcc = cvData.projects.find(project => project.repo === 'github.com/thalesfb/ccw');
+    expect(tcc?.description.pt).toContain('defendido no IFC Videira em 4 de dezembro de 2026');
+    expect(tcc?.description.en).toContain('defended at IFC Videira on December 4, 2026');
+    expect(tcc?.description.es).toContain('defendido en el IFC Videira el 4 de diciembre de 2026');
+    expect(JSON.stringify(tcc?.description)).not.toMatch(/em desenvolvimento|in development|en desarrollo|validado em sala/i);
   });
 
   it('records participation in the 2026 IFC extension project', () => {

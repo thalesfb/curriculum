@@ -71,7 +71,7 @@ describe('build output validation', () => {
       expect(html).not.toContain('cv:role-change');
       expect(html).not.toContain('id="role-selector"');
       for (const project of cvData.projects.filter(entry => [
-        'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais',
+        'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente',
         'Infraestrutura de comunicação industrial: implantação e integração de redes e protocolos para automação de processos',
         'Plataforma de Decisão Compartilhada Humano-Máquina para Processos Industriais',
       ].includes(entry.name))) {

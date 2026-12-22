@@ -158,6 +158,20 @@ def visual_rows(lines, baseline_tolerance=0.5):
 
 @unittest.skipUnless(not MISSING_TOOLS, PDF_TEST_SKIP)
 class GeneratedPdfTests(unittest.TestCase):
+    def test_defended_capstone_title_and_description_are_published(self):
+        titles = {
+            "pt": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
+            "en": "Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation",
+            "es": "Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente",
+        }
+        for language, filename in OUTPUTS.items():
+            with self.subTest(language=language):
+                extracted = subprocess.run(
+                    ["pdftotext", "-enc", "UTF-8", str(self.output_dir / filename), "-"],
+                    check=True, capture_output=True, text=True, encoding="utf-8",
+                ).stdout
+                self.assertIn(" ".join(tokens(titles[language])), " ".join(tokens(extracted)))
+
     def test_ifc_uses_only_localized_completion_date(self):
         labels = {"pt": "Conclusão: dezembro de 2026", "en": "Completion: December 2026", "es": "Conclusión: diciembre de 2026"}
         for language, filename in OUTPUTS.items():

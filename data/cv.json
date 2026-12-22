@@ -547,27 +547,23 @@
       }
     },
     {
-      "name": "Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais",
+      "name": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
       "repo": "github.com/thalesfb/ccw",
       "roles": [
         "data-engineer"
       ],
       "technologies": [
-        "Machine Learning",
-        "Learning Analytics",
-        "PRISMA 2020",
-        "XAI",
-        "BNCC"
+        "PRISMA 2020"
       ],
       "description": {
-        "pt": "Projeto de TCC (PTC) apresentado no IFC Videira; TCC em desenvolvimento, conclusão prevista em DEZ 2026. Propõe um MVP para apoiar professores com Machine Learning e Learning Analytics, revisão sistemática PRISMA 2020 e análise de lacunas em XAI e alinhamento à BNCC.",
-        "en": "Capstone project (PTC) presented at IFC Videira; TCC in development, expected completion in DEC 2026. It proposes an MVP to support teachers with Machine Learning and Learning Analytics, a PRISMA 2020 systematic review, and analysis of gaps in XAI and alignment with BNCC.",
-        "es": "Proyecto de TCC (PTC) presentado en IFC Videira; TCC en desarrollo, conclusión prevista para DIC 2026. Propone un MVP para apoyar a docentes con Machine Learning y Learning Analytics, una revisión sistemática PRISMA 2020 y un análisis de brechas en XAI y alineación con la BNCC."
+        "pt": "Trabalho de conclusão de curso defendido no IFC Videira em 4 de dezembro de 2026. A revisão sistemática examina técnicas computacionais para o ensino personalizado de matemática e especifica um protótipo de apoio à interpretação docente.",
+        "en": "Undergraduate capstone defended at IFC Videira on December 4, 2026. The systematic review examines computational techniques for personalized mathematics teaching and specifies a prototype to support teachers’ interpretation.",
+        "es": "Trabajo de fin de grado defendido en el IFC Videira el 4 de diciembre de 2026. La revisión sistemática examina técnicas computacionales para la enseñanza personalizada de matemáticas y especifica un prototipo de apoyo a la interpretación docente."
       },
       "nameByLanguage": {
-        "pt": "Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais",
-        "en": "Personalized Mathematics Teaching: Opportunities and Computational Techniques",
-        "es": "Enseñanza Personalizada de Matemáticas: Oportunidades y Técnicas Computacionales"
+        "pt": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
+        "en": "Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation",
+        "es": "Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente"
       },
       "supervision": {
         "pt": "Orientador: Rafael Zanin; coorientador: Manassés Ribeiro.",
