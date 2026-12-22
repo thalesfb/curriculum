@@ -556,9 +556,9 @@
         "PRISMA 2020"
       ],
       "description": {
-        "pt": "Trabalho de conclusão de curso defendido no IFC Videira em 4 de dezembro de 2026. A revisão sistemática examina técnicas computacionais para o ensino personalizado de matemática e especifica um protótipo de apoio à interpretação docente.",
-        "en": "Undergraduate capstone defended at IFC Videira on December 4, 2026. The systematic review examines computational techniques for personalized mathematics teaching and specifies a prototype to support teachers’ interpretation.",
-        "es": "Trabajo de fin de grado defendido en el IFC Videira el 4 de diciembre de 2026. La revisión sistemática examina técnicas computacionales para la enseñanza personalizada de matemáticas y especifica un prototipo de apoyo a la interpretación docente."
+        "pt": "Revisão sistemática de técnicas computacionais para ensino personalizado de matemática e especificação de um protótipo de apoio à interpretação docente.",
+        "en": "Systematic review of computational techniques for personalized mathematics teaching and specification of a prototype to support teachers’ interpretation.",
+        "es": "Revisión sistemática de técnicas computacionales para la enseñanza personalizada de matemáticas y especificación de un prototipo de apoyo a la interpretación docente."
       },
       "nameByLanguage": {
         "pt": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",

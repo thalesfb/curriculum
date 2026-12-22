@@ -448,11 +448,13 @@ describe('cv.json schema validation', () => {
     expect(JSON.stringify(cvData.certifications)).not.toMatch(/Não informado|Not specified|No especificado/);
   });
 
-  it('describes the defended IFC TCC without claiming classroom validation', () => {
+  it('describes the capstone without repeating institution or dates', () => {
     const tcc = cvData.projects.find(project => project.repo === 'github.com/thalesfb/ccw');
-    expect(tcc?.description.pt).toContain('defendido no IFC Videira em 4 de dezembro de 2026');
-    expect(tcc?.description.en).toContain('defended at IFC Videira on December 4, 2026');
-    expect(tcc?.description.es).toContain('defendido en el IFC Videira el 4 de diciembre de 2026');
+    expect(tcc?.description).toEqual({
+      pt: 'Revisão sistemática de técnicas computacionais para ensino personalizado de matemática e especificação de um protótipo de apoio à interpretação docente.',
+      en: 'Systematic review of computational techniques for personalized mathematics teaching and specification of a prototype to support teachers’ interpretation.',
+      es: 'Revisión sistemática de técnicas computacionales para la enseñanza personalizada de matemáticas y especificación de un prototipo de apoyo a la interpretación docente.',
+    });
     expect(JSON.stringify(tcc?.description)).not.toMatch(/em desenvolvimento|in development|en desarrollo|validado em sala/i);
   });
 
