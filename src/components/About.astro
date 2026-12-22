@@ -32,7 +32,9 @@ const educationItems = cvData.education.map((entry) => ({
   title: localized(entry.degree),
   source: entry.institution,
   logo: logoBySource[entry.institution],
-  period: entry.period
+  period: entry.display === 'completion-date' && entry.period
+    ? `${t('about.completion')}: ${monthYear(entry.period.end)}`
+    : entry.period
     ? entry.period.start.slice(0, 4) === entry.period.end.slice(0, 4)
       ? entry.period.start.slice(0, 4)
       : entry.period.start.slice(0, 4) + '–' + entry.period.end.slice(0, 4)
@@ -59,6 +61,7 @@ const allCertificationItems = cvData.certifications
       editions: localized(entry.editions),
       courses: entry.courses ?? [],
       credentialUrl: entry.credentialUrl,
+      courseCompletion: entry.type === 'course-completion',
     };
   });
 const aluraItems = allCertificationItems.filter((item) => item.isAluraGroup);
@@ -191,7 +194,7 @@ const certificationItems = allCertificationItems
                 <span class="block">{item.title}</span>
                 {(item.source || item.hours != null || item.editions) && (
                   <span class="block text-xs text-text-secondary/80">
-                    {[item.source, item.hours == null ? '' : `${item.hours}h${item.hoursYear ? ` (${item.hoursYear})` : ''}`, item.editions || item.period].filter(Boolean).join(' · ')}
+                    {[item.source, item.hours == null ? '' : `${item.hours}h${item.hoursYear ? ` (${item.hoursYear})` : ''}`, item.editions || item.period, item.courseCompletion ? t('about.courseCompletion') : ''].filter(Boolean).join(' · ')}
                   </span>
                 )}
               </span>

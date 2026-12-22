@@ -33,7 +33,7 @@ function formatPeriod(period: { start: string; end: string | null }): string {
 }
 
 const experiences = cvData.experience
-  .filter((entry) => entry.roles.includes(role))
+  .filter((entry) => entry.includeInHistory || entry.roles.includes(role))
   .map((entry) => {
     const loc = localized(entry.location);
     return {
@@ -42,7 +42,7 @@ const experiences = cvData.experience
       period: formatPeriod(entry.period),
       location: loc && loc.trim() !== '' ? loc : null,
       bullets: entry.bullets
-        .filter((b) => b.roles.includes(role))
+        .filter((b) => entry.includeInHistory || b.roles.includes(role))
         .map((b) => localized(b)),
     };
   });

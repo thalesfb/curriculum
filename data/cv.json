@@ -442,6 +442,7 @@
     },
     {
       "company": "CMAQ",
+      "includeInHistory": true,
       "role": {
         "pt": "Auxiliar Administrativo",
         "en": "Administrative Assistant",
@@ -461,9 +462,9 @@
       ],
       "bullets": [
         {
-          "pt": "Gerenciei estoque e controle de mercadorias, implementando melhorias nos processos de cadastro e atendimento ao cliente.",
-          "en": "Managed inventory and merchandise control, implementing improvements in registration and customer service processes.",
-          "es": "Gestioné el control de inventario y mercancías, implementando mejoras en los procesos de registro y atención al cliente.",
+          "pt": "Implementei controles de estoque que zeraram o tempo de busca de itens e otimizaram o uso do estoque. Usei Google Sheets nas rotinas administrativas e melhorei o recebimento, a conferência, o cadastro, a alocação e a expedição, agilizando o atendimento.",
+          "en": "Implemented inventory controls that eliminated the time spent searching for items and optimized inventory use. Used Google Sheets in administrative routines and improved receiving, verification, registration, allocation, and dispatch, speeding up service.",
+          "es": "Implementé controles de inventario que eliminaron el tiempo de búsqueda de artículos y optimizaron el uso del inventario. Utilicé Google Sheets en las rutinas administrativas y mejoré la recepción, la verificación, el registro, la asignación y el despacho, agilizando la atención.",
           "roles": [
             "management"
           ]
@@ -471,7 +472,8 @@
       ]
     },
     {
-      "company": "TBC NETWORK EIRELI",
+      "company": "Infopasa (TBC Network EIRELI)",
+      "includeInHistory": true,
       "role": {
         "pt": "Técnico em suporte",
         "en": "Technical Support Technician",
@@ -491,9 +493,9 @@
       ],
       "bullets": [
         {
-          "pt": "Realizei manutenção de equipamentos de redes e análise de tráfego, garantindo infraestrutura eficiente.",
-          "en": "Performed maintenance on network equipment and traffic analysis, ensuring efficient infrastructure.",
-          "es": "Realicé mantenimiento de equipos de red y análisis de tráfico, asegurando una infraestructura eficiente.",
+          "pt": "Prestei suporte técnico presencial e remoto na instalação, manutenção e atualização de equipamentos de rede, além de analisar o tráfego de rede.",
+          "en": "Provided on-site and remote technical support for the installation, maintenance, and upgrading of network equipment, and analyzed network traffic.",
+          "es": "Brindé soporte técnico presencial y remoto para la instalación, el mantenimiento y la actualización de equipos de red, además de analizar el tráfico de red.",
           "roles": [
             "devops"
           ]
@@ -730,6 +732,7 @@
       },
       "institution": "Instituto Federal Catarinense",
       "location": "Videira",
+      "display": "completion-date",
       "period": {
         "start": "2023-02",
         "end": "2026-12"
@@ -804,6 +807,21 @@
     }
   ],
   "certifications": [
+    {
+      "name": {
+        "pt": "Elipse E3 Desenvolvedores - Versão 6.9",
+        "en": "Elipse E3 for Developers (version 6.9)",
+        "es": "Elipse E3 para desarrolladores (versión 6.9)"
+      },
+      "provider": "Elipse Software",
+      "type": "course-completion",
+      "hours": 24,
+      "period": {
+        "start": "2026-09",
+        "end": "2026-12"
+      },
+      "roles": ["data-engineer"]
+    },
     {
       "name": {
         "pt": "Trilha Django REST Framework",
