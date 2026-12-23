@@ -65,13 +65,13 @@ describe('build output validation', () => {
       expect(html).toContain(senai?.degree[lang as 'pt' | 'en' | 'es']);
       const ifc = cvData.education.find(entry => entry.institution === 'Instituto Federal Catarinense');
       expect(html).toContain(ifc?.degree[lang as 'pt' | 'en' | 'es']);
-      expect(html).toContain('2023–2026');
+      expect(html).toContain(({ pt: 'Conclusão: dezembro de 2026', en: 'Completion: December 2026', es: 'Conclusión: diciembre de 2026' } as const)[lang as 'pt' | 'en' | 'es']);
       expect(html).toContain('AWS Academy Cloud Architecting');
       expect(html).toContain(({ pt: 'Em curso', en: 'In progress', es: 'En curso' } as const)[lang as 'pt' | 'en' | 'es']);
       expect(html).not.toContain('cv:role-change');
       expect(html).not.toContain('id="role-selector"');
       for (const project of cvData.projects.filter(entry => [
-        'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais',
+        'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente',
         'Infraestrutura de comunicação industrial: implantação e integração de redes e protocolos para automação de processos',
         'Plataforma de Decisão Compartilhada Humano-Máquina para Processos Industriais',
       ].includes(entry.name))) {
@@ -86,6 +86,21 @@ describe('build output validation', () => {
       expect(html).toContain('OPTIMIZR');
       expect(html).toContain('CPEL');
       expect(html).not.toMatch(/\b(?:Remoto|Remote)\b/);
+    }
+  });
+
+  it.skipIf(!hasBuild)('renders the complete employment history and Elipse course in every locale', () => {
+    for (const lang of ['pt', 'en', 'es'] as const) {
+      const html = decodeHtml(readFileSync(resolve(distDir, lang, 'index.html'), 'utf-8'));
+      for (const company of ['CMAQ', 'Infopasa (TBC Network EIRELI)']) {
+        const experience = cvData.experience.find(entry => entry.company === company)!;
+        expect(html).toContain(company);
+        for (const bullet of experience.bullets) expect(html).toContain(bullet[lang]);
+      }
+      const course = cvData.certifications.find(entry => entry.type === 'course-completion')!;
+      expect(html).toContain(course.name[lang]);
+      expect(html).toContain('Elipse Software');
+      expect(html).toContain(({ pt: 'Conclusão de curso', en: 'Course completion', es: 'Finalización de curso' } as const)[lang]);
     }
   });
 

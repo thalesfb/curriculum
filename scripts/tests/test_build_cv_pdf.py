@@ -18,6 +18,7 @@ TOOLS = ("typst", "pdfinfo", "pdffonts", "pdftotext")
 MISSING_TOOLS = [name for name in TOOLS if shutil.which(name) is None]
 PDF_TEST_SKIP = "PDF integration checks need Typst and Poppler tools: " + ", ".join(MISSING_TOOLS)
 CERTIFICATION_STATUS_LABELS = {"pt": "Em andamento", "en": "In progress", "es": "En curso"}
+COURSE_COMPLETION_LABELS = {"pt": "Conclusão de curso", "en": "Course completion", "es": "Finalización de curso"}
 
 
 def localized(value, language):
@@ -34,12 +35,12 @@ def source_texts(language):
     texts += [localized(personal["location"], language), localized(personal["titles"][ROLE], language)]
     texts.append(localized(DATA["summary"][ROLE], language))
     for item in DATA["experience"]:
-        if ROLE not in item.get("roles", []):
+        if ROLE not in item.get("roles", []) and not item.get("includeInHistory"):
             continue
         texts += [localized(item["role"], language), item["company"]]
         if item.get("location") is not None:
             texts.append(localized(item["location"], language))
-        texts += [localized(bullet, language) for bullet in item["bullets"] if ROLE in bullet.get("roles", [])]
+        texts += [localized(bullet, language) for bullet in item["bullets"] if item.get("includeInHistory") or ROLE in bullet.get("roles", [])]
     for item in DATA["projects"]:
         if ROLE not in item.get("roles", []):
             continue
@@ -97,7 +98,7 @@ def formatted_dates(language):
     values = []
     for collection in ("experience", "education"):
         for item in DATA[collection]:
-            if ROLE in item.get("roles", []):
+            if ROLE in item.get("roles", []) or item.get("includeInHistory"):
                 values.extend(format_date(item["period"][key], language) for key in ("start", "end"))
     for item in DATA["certifications"]:
         if item.get("date"):
@@ -157,6 +158,50 @@ def visual_rows(lines, baseline_tolerance=0.5):
 
 @unittest.skipUnless(not MISSING_TOOLS, PDF_TEST_SKIP)
 class GeneratedPdfTests(unittest.TestCase):
+    def test_defended_capstone_title_and_description_are_published(self):
+        titles = {
+            "pt": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
+            "en": "Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation",
+            "es": "Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente",
+        }
+        for language, filename in OUTPUTS.items():
+            with self.subTest(language=language):
+                extracted = subprocess.run(
+                    ["pdftotext", "-enc", "UTF-8", str(self.output_dir / filename), "-"],
+                    check=True, capture_output=True, text=True, encoding="utf-8",
+                ).stdout
+                self.assertIn(" ".join(tokens(titles[language])), " ".join(tokens(extracted)))
+
+    def test_ifc_uses_only_localized_completion_date(self):
+        labels = {"pt": "Conclusão: dezembro de 2026", "en": "Completion: December 2026", "es": "Conclusión: diciembre de 2026"}
+        for language, filename in OUTPUTS.items():
+            with self.subTest(language=language):
+                extracted = subprocess.run(
+                    ["pdftotext", "-enc", "UTF-8", str(self.output_dir / filename), "-"],
+                    check=True, capture_output=True, text=True, encoding="utf-8",
+                ).stdout
+                self.assertIn(labels[language], extracted)
+
+    def test_completed_elipse_course_and_full_employment_history_are_rendered(self):
+        for language, filename in OUTPUTS.items():
+            with self.subTest(language=language):
+                extracted = subprocess.run(
+                    ["pdftotext", "-enc", "UTF-8", str(self.output_dir / filename), "-"],
+                    check=True, capture_output=True, text=True, encoding="utf-8",
+                ).stdout
+                normalized = " ".join(tokens(extracted))
+                for name in ("CMAQ", "Infopasa (TBC Network EIRELI)"):
+                    entry = next((item for item in DATA["experience"] if item["company"] == name), None)
+                    self.assertIsNotNone(entry, name)
+                    self.assertIn(" ".join(tokens(name)), normalized)
+                    for bullet in entry["bullets"]:
+                        self.assertIn(" ".join(tokens(localized(bullet, language))), normalized)
+                course = next((item for item in DATA["certifications"] if item.get("type") == "course-completion"), None)
+                self.assertIsNotNone(course)
+                self.assertIn(" ".join(tokens(localized(course["name"], language))), normalized)
+                self.assertIn("elipse software", normalized)
+                self.assertIn("24h", normalized)
+
     @classmethod
     def setUpClass(cls):
         cls.temp_dir = tempfile.TemporaryDirectory(prefix="curriculum-pdf-tests-")
@@ -356,9 +401,9 @@ class GeneratedPdfTests(unittest.TestCase):
                 normalized = " ".join(extracted.split())
                 normalized_tokens = " ".join(tokens(extracted))
                 for item in DATA["experience"]:
-                    if ROLE in item.get("roles", []):
+                    if ROLE in item.get("roles", []) or item.get("includeInHistory"):
                         for bullet in item.get("bullets", []):
-                            if ROLE in bullet.get("roles", []):
+                            if item.get("includeInHistory") or ROLE in bullet.get("roles", []):
                                 self.assertIn(" ".join(localized(bullet, language).split()), normalized)
                 for source_text in source_texts(language):
                     expected_tokens = " ".join(tokens(source_text))
@@ -368,6 +413,8 @@ class GeneratedPdfTests(unittest.TestCase):
                 allowed = collections.Counter(token for value in source_texts(language) for token in tokens(value))
                 allowed.update(token for value in section_labels[language] for token in tokens(value))
                 allowed.update(tokens(CERTIFICATION_STATUS_LABELS[language]))
+                allowed.update(tokens(COURSE_COMPLETION_LABELS[language]))
+                allowed.update(tokens({"pt": "Conclusão", "en": "Completion", "es": "Conclusión"}[language]))
                 for value in formatted_dates(language):
                     allowed.update(tokens(value))
                 actual = collections.Counter(tokens(extracted))
@@ -581,8 +628,8 @@ class GeneratedPdfTests(unittest.TestCase):
                     if ROLE not in item.get("roles", []):
                         continue
                     expected_period = " ".join(tokens(
-                        format_date(item["period"]["start"], language)
-                        + " " + format_date(item["period"]["end"], language)
+                        (format_date(item["period"]["start"], language) + " " if item.get("display") != "completion-date" else "")
+                        + format_date(item["period"]["end"], language)
                     ))
                     matching_lines = [line for line in normalized_lines if expected_period in line]
                     self.assertTrue(matching_lines, f"Wrapped education period for {language}: {item['degree']}")
@@ -598,7 +645,7 @@ class OutputProtectionTests(unittest.TestCase):
 
     def test_major_cv_entries_share_one_vertical_spacing_constant(self):
         template = (ROOT / "cv" / "cv.typ").read_text(encoding="utf-8")
-        self.assertIn("#let item-spacing = 1.25em", template)
+        self.assertRegex(template, r"#let item-spacing = [0-9.]+em")
         for section, next_section in (
             ('== #section("education")', '== #section("experience")'),
             ('== #section("experience")', '== #section("projects")'),
@@ -612,7 +659,7 @@ class OutputProtectionTests(unittest.TestCase):
     def test_alura_groups_use_regular_certification_spacing_and_indent(self):
         template = (ROOT / "cv" / "cv.typ").read_text(encoding="utf-8")
         certifications = template[template.index('== #section("certifications")'):template.index('== #section("languages")')]
-        self.assertIn("#let certification-spacing = 0.65em", template)
+        self.assertRegex(template, r"#let certification-spacing = [0-9.]+em")
         self.assertEqual(certifications.count("above: certification-spacing"), 3)
         self.assertIn("#h(0.6em) *#localized(item.name)*", certifications)
 

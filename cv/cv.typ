@@ -17,9 +17,9 @@
   key: item => (if item.at("status", default: none) == "in-progress" { "1" } else { "0" }) + (if item.at("period", default: none) != none { item.period.end } else { item.at("date", default: "") }),
   by: (left, right) => left >= right,
 )
-#let item-spacing = 1.25em
+#let item-spacing = 0.55em
 #let course-spacing = 0.25em
-#let certification-spacing = 0.65em
+#let certification-spacing = 0.55em
 #let month-name(number) = {
   let pt = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
   let en = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
@@ -67,7 +67,7 @@
 #let initialize(doc) = {
   doc = setrules(uservars, doc)
   doc = showrules(uservars, doc)
-  set page(paper: "us-letter", margin: 1.25cm)
+  set page(paper: "us-letter", margin: 1cm)
   doc
 }
 #show: doc => initialize(doc)
@@ -93,18 +93,18 @@
     *#institution* #h(1fr) *#localized(items.at(0).location)* \
     #for (index, item) in items.enumerate() [
       #if index > 0 [#v(course-spacing)]
-      #text(localized(item.degree), style: "italic") #h(1fr) #date-range(item.period) \
+      #text(localized(item.degree), style: "italic") #h(1fr) #if item.at("display", default: none) == "completion-date" [#(pt: "Conclusão", en: "Completion", es: "Conclusión").at(lang): #date(item.period.end)] else [#date-range(item.period)] \
     ]
   ]
 ]
 
 == #section("experience")
-#for item in selected(data.experience) [
+#for item in data.experience.filter(item => (item.at("includeInHistory", default: false) or item.roles.contains(role)) and item.at("pdf", default: true)) [
   #let location = localized(item.at("location", default: none))
   #block(width: 100%, above: item-spacing, breakable: false)[
     *#item.company* #if location != "" [#h(1fr) *#location*] \
     #text(localized(item.role), style: "italic") #h(1fr) #date-range(item.period) \
-    #for bullet in item.bullets.filter(bullet => has-role(bullet)) [
+    #for bullet in item.bullets.filter(bullet => item.at("includeInHistory", default: false) or has-role(bullet)) [
       - #localized(bullet)
     ]
   ]
@@ -144,6 +144,7 @@
 #set text(size: 9.5pt)
  #block(width: 100%, above: certification-spacing, breakable: false)[
   #link(alura-items.at(0).credentialUrl)[*Alura · #str(alura-hours)h*] \
+  #v(0.3em)
   #for item in alura-items [
     #let hours = item.at("hours", default: none)
     #let period = item.at("period", default: none)
@@ -180,6 +181,7 @@
         #if hours != none [#text(" · " + str(hours) + "h" + if hours-year != none { " (" + str(hours-year) + ")" } else { "" })]
         #if editions != "" [#text(" · " + editions)]
         #if status == "in-progress" [#text(" · " + status-labels.at(lang))]
+        #if item.at("type", default: none) == "course-completion" [#text(" · " + (pt: "Conclusão de curso", en: "Course completion", es: "Finalización de curso").at(lang))]
       ],
       [#if period != none [#date-range(period)] else if item.at("date", default: none) != none [#date(item.date)]],
     )

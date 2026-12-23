@@ -442,6 +442,7 @@
     },
     {
       "company": "CMAQ",
+      "includeInHistory": true,
       "role": {
         "pt": "Auxiliar Administrativo",
         "en": "Administrative Assistant",
@@ -461,9 +462,9 @@
       ],
       "bullets": [
         {
-          "pt": "Gerenciei estoque e controle de mercadorias, implementando melhorias nos processos de cadastro e atendimento ao cliente.",
-          "en": "Managed inventory and merchandise control, implementing improvements in registration and customer service processes.",
-          "es": "Gestioné el control de inventario y mercancías, implementando mejoras en los procesos de registro y atención al cliente.",
+          "pt": "Implementei controles de estoque que zeraram o tempo de busca de itens e otimizaram o uso do estoque. Usei Google Sheets nas rotinas administrativas e melhorei o recebimento, a conferência, o cadastro, a alocação e a expedição, agilizando o atendimento.",
+          "en": "Implemented inventory controls that eliminated the time spent searching for items and optimized inventory use. Used Google Sheets in administrative routines and improved receiving, verification, registration, allocation, and dispatch, speeding up service.",
+          "es": "Implementé controles de inventario que eliminaron el tiempo de búsqueda de artículos y optimizaron el uso del inventario. Utilicé Google Sheets en las rutinas administrativas y mejoré la recepción, la verificación, el registro, la asignación y el despacho, agilizando la atención.",
           "roles": [
             "management"
           ]
@@ -471,7 +472,8 @@
       ]
     },
     {
-      "company": "TBC NETWORK EIRELI",
+      "company": "Infopasa (TBC Network EIRELI)",
+      "includeInHistory": true,
       "role": {
         "pt": "Técnico em suporte",
         "en": "Technical Support Technician",
@@ -491,9 +493,9 @@
       ],
       "bullets": [
         {
-          "pt": "Realizei manutenção de equipamentos de redes e análise de tráfego, garantindo infraestrutura eficiente.",
-          "en": "Performed maintenance on network equipment and traffic analysis, ensuring efficient infrastructure.",
-          "es": "Realicé mantenimiento de equipos de red y análisis de tráfico, asegurando una infraestructura eficiente.",
+          "pt": "Prestei suporte técnico presencial e remoto na instalação, manutenção e atualização de equipamentos de rede, além de analisar o tráfego de rede.",
+          "en": "Provided on-site and remote technical support for the installation, maintenance, and upgrading of network equipment, and analyzed network traffic.",
+          "es": "Brindé soporte técnico presencial y remoto para la instalación, el mantenimiento y la actualización de equipos de red, además de analizar el tráfico de red.",
           "roles": [
             "devops"
           ]
@@ -545,27 +547,23 @@
       }
     },
     {
-      "name": "Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais",
+      "name": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
       "repo": "github.com/thalesfb/ccw",
       "roles": [
         "data-engineer"
       ],
       "technologies": [
-        "Machine Learning",
-        "Learning Analytics",
-        "PRISMA 2020",
-        "XAI",
-        "BNCC"
+        "PRISMA 2020"
       ],
       "description": {
-        "pt": "Projeto de TCC (PTC) apresentado no IFC Videira; TCC em desenvolvimento, conclusão prevista em DEZ 2026. Propõe um MVP para apoiar professores com Machine Learning e Learning Analytics, revisão sistemática PRISMA 2020 e análise de lacunas em XAI e alinhamento à BNCC.",
-        "en": "Capstone project (PTC) presented at IFC Videira; TCC in development, expected completion in DEC 2026. It proposes an MVP to support teachers with Machine Learning and Learning Analytics, a PRISMA 2020 systematic review, and analysis of gaps in XAI and alignment with BNCC.",
-        "es": "Proyecto de TCC (PTC) presentado en IFC Videira; TCC en desarrollo, conclusión prevista para DIC 2026. Propone un MVP para apoyar a docentes con Machine Learning y Learning Analytics, una revisión sistemática PRISMA 2020 y un análisis de brechas en XAI y alineación con la BNCC."
+        "pt": "Revisão sistemática de técnicas computacionais para ensino personalizado de matemática e especificação de um protótipo de apoio à interpretação docente.",
+        "en": "Systematic review of computational techniques for personalized mathematics teaching and specification of a prototype to support teachers’ interpretation.",
+        "es": "Revisión sistemática de técnicas computacionales para la enseñanza personalizada de matemáticas y especificación de un prototipo de apoyo a la interpretación docente."
       },
       "nameByLanguage": {
-        "pt": "Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais",
-        "en": "Personalized Mathematics Teaching: Opportunities and Computational Techniques",
-        "es": "Enseñanza Personalizada de Matemáticas: Oportunidades y Técnicas Computacionales"
+        "pt": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
+        "en": "Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation",
+        "es": "Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente"
       },
       "supervision": {
         "pt": "Orientador: Rafael Zanin; coorientador: Manassés Ribeiro.",
@@ -730,6 +728,7 @@
       },
       "institution": "Instituto Federal Catarinense",
       "location": "Videira",
+      "display": "completion-date",
       "period": {
         "start": "2023-02",
         "end": "2026-12"
@@ -804,6 +803,21 @@
     }
   ],
   "certifications": [
+    {
+      "name": {
+        "pt": "Elipse E3 Desenvolvedores - Versão 6.9",
+        "en": "Elipse E3 for Developers (version 6.9)",
+        "es": "Elipse E3 para desarrolladores (versión 6.9)"
+      },
+      "provider": "Elipse Software",
+      "type": "course-completion",
+      "hours": 24,
+      "period": {
+        "start": "2026-09",
+        "end": "2026-12"
+      },
+      "roles": ["data-engineer"]
+    },
     {
       "name": {
         "pt": "Trilha Django REST Framework",

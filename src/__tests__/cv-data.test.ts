@@ -72,6 +72,7 @@ describe('cv.json schema validation', () => {
   it('has the approved IFC period', () => {
     const ifc = cvData.education.find(entry => entry.institution === 'Instituto Federal Catarinense');
     expect(ifc?.period).toEqual({ start: '2023-02', end: '2026-12' });
+    expect(ifc?.display).toBe('completion-date');
   });
 
   it('marks AWS Academy Cloud Architecting as in progress', () => {
@@ -253,12 +254,19 @@ describe('cv.json schema validation', () => {
     }
   });
 
-  it('keeps literal CMAQ and TBC descriptions and the approved CPEL title', () => {
+  it('keeps the approved employment history and completed Elipse course', () => {
     const cmaq = cvData.experience.find(entry => entry.company === 'CMAQ');
-    const tbc = cvData.experience.find(entry => entry.company === 'TBC NETWORK EIRELI');
+    const tbc = cvData.experience.find(entry => entry.company === 'Infopasa (TBC Network EIRELI)');
     const cpel = cvData.experience.find(entry => entry.company === 'CPEL');
-    expect(cmaq?.bullets[0].pt).toBe('Gerenciei estoque e controle de mercadorias, implementando melhorias nos processos de cadastro e atendimento ao cliente.');
-    expect(tbc?.bullets[0].pt).toBe('Realizei manutenção de equipamentos de redes e análise de tráfego, garantindo infraestrutura eficiente.');
+    expect(cmaq?.bullets[0].pt).toBe('Implementei controles de estoque que zeraram o tempo de busca de itens e otimizaram o uso do estoque. Usei Google Sheets nas rotinas administrativas e melhorei o recebimento, a conferência, o cadastro, a alocação e a expedição, agilizando o atendimento.');
+    expect(tbc?.bullets[0].pt).toBe('Prestei suporte técnico presencial e remoto na instalação, manutenção e atualização de equipamentos de rede, além de analisar o tráfego de rede.');
+    expect(cmaq?.period).toEqual({ start: '2022-01', end: '2022-04' });
+    expect(tbc?.period).toEqual({ start: '2018-11', end: '2019-02' });
+    expect(cmaq?.includeInHistory).toBe(true);
+    expect(tbc?.includeInHistory).toBe(true);
+    const elipse = cvData.certifications.find(entry => entry.name.pt === 'Elipse E3 Desenvolvedores - Versão 6.9');
+    expect(elipse).toMatchObject({ provider: 'Elipse Software', hours: 24, type: 'course-completion', period: { start: '2026-09', end: '2026-12' } });
+    expect(elipse).not.toHaveProperty('credentialUrl');
     expect(cpel?.role.pt).toBe('Full Stack Data Engineer with Software and DevOps Expertise');
   });
 
@@ -363,12 +371,12 @@ describe('cv.json schema validation', () => {
   });
 
   it('keeps the IFC capstone project title and translations', () => {
-    const project = cvData.projects.find(entry => entry.name === 'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais');
+    const project = cvData.projects.find(entry => entry.name === 'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente');
     expect(project?.repo).toBe('github.com/thalesfb/ccw');
     expect(project?.nameByLanguage).toEqual({
-      pt: 'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais',
-      en: 'Personalized Mathematics Teaching: Opportunities and Computational Techniques',
-      es: 'Enseñanza Personalizada de Matemáticas: Oportunidades y Técnicas Computacionales',
+      pt: 'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente',
+      en: 'Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation',
+      es: 'Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente',
     });
     expect(project?.supervision).toEqual({
       pt: 'Orientador: Rafael Zanin; coorientador: Manassés Ribeiro.',
@@ -440,11 +448,14 @@ describe('cv.json schema validation', () => {
     expect(JSON.stringify(cvData.certifications)).not.toMatch(/Não informado|Not specified|No especificado/);
   });
 
-  it('describes the IFC TCC as in progress with expected completion in December 2026', () => {
-    const tcc = cvData.projects.find(project => project.name === 'Ensino Personalizado de Matemática: Oportunidades e Técnicas Computacionais');
-    expect(tcc?.description.pt).toContain('Projeto de TCC (PTC) apresentado no IFC Videira; TCC em desenvolvimento, conclusão prevista em DEZ 2026.');
-    expect(tcc?.description.en).toContain('Capstone project (PTC) presented at IFC Videira; TCC in development, expected completion in DEC 2026.');
-    expect(tcc?.description.es).toContain('Proyecto de TCC (PTC) presentado en IFC Videira; TCC en desarrollo, conclusión prevista para DIC 2026.');
+  it('describes the capstone without repeating institution or dates', () => {
+    const tcc = cvData.projects.find(project => project.repo === 'github.com/thalesfb/ccw');
+    expect(tcc?.description).toEqual({
+      pt: 'Revisão sistemática de técnicas computacionais para ensino personalizado de matemática e especificação de um protótipo de apoio à interpretação docente.',
+      en: 'Systematic review of computational techniques for personalized mathematics teaching and specification of a prototype to support teachers’ interpretation.',
+      es: 'Revisión sistemática de técnicas computacionales para la enseñanza personalizada de matemáticas y especificación de un prototipo de apoyo a la interpretación docente.',
+    });
+    expect(JSON.stringify(tcc?.description)).not.toMatch(/em desenvolvimento|in development|en desarrollo|validado em sala/i);
   });
 
   it('records participation in the 2026 IFC extension project', () => {
