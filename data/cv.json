@@ -291,20 +291,9 @@
           ]
         },
         {
-          "pt": "Desenvolvo o DomJuan para controle de estoque, crediário e caixa no varejo.",
-          "en": "I develop DomJuan for retail inventory, customer credit, and checkout management.",
-          "es": "Desarrollo DomJuan para gestionar inventario, crédito a clientes y caja en el comercio minorista.",
-          "roles": [
-            "data-engineer",
-            "backend",
-            "devops",
-            "management"
-          ]
-        },
-        {
-          "pt": "Desenvolvo o Serve (antes DeliServe) para delivery e gestão operacional de pedidos e vendas.",
-          "en": "I develop Serve (formerly DeliServe) for delivery and operational management of orders and sales.",
-          "es": "Desarrollo Serve (antes DeliServe) para delivery y gestión operativa de pedidos y ventas.",
+          "pt": "Desenvolvo soluções para delivery e gestão operacional de pedidos e vendas.",
+          "en": "I develop delivery solutions and tools for managing orders and sales.",
+          "es": "Desarrollo soluciones de delivery y herramientas para gestionar pedidos y ventas.",
           "roles": [
             "data-engineer",
             "backend",

@@ -270,15 +270,14 @@ describe('cv.json schema validation', () => {
     expect(cpel?.role.pt).toBe('Full Stack Data Engineer with Software and DevOps Expertise');
   });
 
-  it('keeps Optimizr cases and the approved location policy', () => {
+  it('describes Optimizr work without naming individual products or adding a location', () => {
     const opt = cvData.experience.find(entry => entry.company === 'OPTIMIZR');
     expect(opt).not.toHaveProperty('location');
-    expect(opt?.bullets).toHaveLength(6);
+    expect(opt?.bullets).toHaveLength(5);
     for (const lang of LANGUAGES) {
       const text = opt?.bullets.map(bullet => bullet[lang]).join(' ');
-      expect(text).toContain('DomJuan');
-      expect(text).toContain('Serve');
-      expect(text).toContain('DeliServe');
+      expect(text).not.toMatch(/DomJuan|DeliServe|\bServe\b/i);
+      expect(text).toMatch(/delivery/i);
     }
   });
 

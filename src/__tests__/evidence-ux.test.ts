@@ -13,6 +13,8 @@ describe('evidence-led portfolio', () => {
     expect(hero).not.toMatch(/hero-portrait-image[^\n]*rounded-full|object-cover rounded-full/);
     const portrait = css.match(/\.hero-portrait\s*\{([^}]*)\}/)?.[1] ?? '';
     expect(portrait).not.toMatch(/border|padding/);
+    const portraitImage = css.match(/\.hero-portrait-image\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(portraitImage).not.toMatch(/background|border-radius/);
     expect(css).toMatch(/\[data-reveal="hero-portrait"\]:not\(\.is-visible\)[^{]*\{[^}]*scale\(0\.97\)/s);
   });
 
@@ -26,7 +28,8 @@ describe('evidence-led portfolio', () => {
     for (const term of ['67%', '70%', '2023', 'Genesis', 'PostgreSQL']) expect(cpel).toContain(term);
     expect(cv.summary.devops.pt).toContain('Ansible');
     const optimizr = JSON.stringify(cv.experience.find(item => item.company === 'OPTIMIZR')?.bullets);
-    for (const term of ['DomJuan', 'Serve', 'crediário']) expect(optimizr).toContain(term);
+    expect(optimizr).not.toMatch(/DomJuan|DeliServe|\bServe\b/i);
+    expect(optimizr).toContain('delivery');
     for (const summary of Object.values(cv.summary)) {
       for (const text of Object.values(summary)) expect(text).not.toMatch(/70%|67%/);
     }

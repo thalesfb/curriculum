@@ -106,9 +106,12 @@ body {
 
 .hero-portrait-image {
   aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 1.5rem;
-  background: color-mix(in srgb, var(--color-brand-green) 12%, var(--color-bg-section-alt));
+}
+
+@media (min-width: 48rem) {
+  .hero-layout { padding-bottom: 0; }
+  .hero-layout [data-reveal="hero-copy"] { padding-bottom: 5rem; }
+  .hero-portrait { align-self: end; }
 }
 
 .featured-project {
