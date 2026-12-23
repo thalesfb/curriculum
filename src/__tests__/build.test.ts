@@ -66,8 +66,8 @@ describe('build output validation', () => {
       const ifc = cvData.education.find(entry => entry.institution === 'Instituto Federal Catarinense');
       expect(html).toContain(ifc?.degree[lang as 'pt' | 'en' | 'es']);
       expect(html).toContain(({ pt: 'Conclusão: dezembro de 2026', en: 'Completion: December 2026', es: 'Conclusión: diciembre de 2026' } as const)[lang as 'pt' | 'en' | 'es']);
-      expect(html).toContain('AWS Academy Cloud Architecting');
-      expect(html).toContain(({ pt: 'Em curso', en: 'In progress', es: 'En curso' } as const)[lang as 'pt' | 'en' | 'es']);
+      expect(html).not.toContain('AWS Academy Cloud Architecting');
+      expect(html).toContain('AWS Academy Graduate – Cloud Foundations');
       expect(html).not.toContain('cv:role-change');
       expect(html).not.toContain('id="role-selector"');
       for (const project of cvData.projects.filter(entry => [
@@ -170,8 +170,8 @@ describe('build output validation', () => {
       for (const heading of combinedHeadings) expect(learning).not.toContain(heading);
       expect(html).not.toMatch(/Não informado|Not specified|No especificado|NÃ/);
       expect(education).not.toContain(pendingLabels[lang]);
-      expect(certifications).toContain('AWS Academy Cloud Architecting');
-      expect(certifications).toContain(pendingLabels[lang]);
+      expect(certifications).not.toContain('AWS Academy Cloud Architecting');
+      expect(certifications).not.toContain(pendingLabels[lang]);
       expect(education).toContain('data-education-period="2012"');
       expect(education).not.toContain('2012–2012');
       expect(education).toContain('/logos/mater-salvatoris.webp');
@@ -205,11 +205,10 @@ describe('build output validation', () => {
         expect(certifications).toContain(`data-course-period="${course.period.start}–${course.period.end}"`);
       }
     }
-    const aluraBlock = certifications.slice(certifications.indexOf('data-alura-block'), certifications.indexOf('AWS Academy Cloud Architecting'));
+    const aluraBlock = certifications.slice(certifications.indexOf('data-alura-block'), certifications.indexOf('AWS Academy Graduate – Cloud Foundations'));
     expect(aluraBlock).toContain('Inglês para devs');
     expect(aluraBlock).not.toContain('English for devs');
     expect(aluraBlock.match(/Alura · \d+h/g)).toHaveLength(1);
-    expect(certifications.indexOf('AWS Academy Cloud Architecting')).toBeLessThan(certifications.indexOf('AWS Academy Graduate – Cloud Foundations'));
     expect(certifications.indexOf('AWS Academy Graduate – Cloud Foundations')).toBeLessThan(certifications.indexOf('Latinoware'));
     expect(certifications.indexOf('Latinoware')).toBeLessThan(certifications.indexOf('Techstars Startup Weekend Videira 2025'));
     expect(certifications.indexOf('Techstars Startup Weekend Videira 2025')).toBeLessThan(certifications.indexOf('Red Hat OpenShift Development I'));

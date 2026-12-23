@@ -158,7 +158,7 @@ describe('S5 design tokens and local fonts', () => {
     expect(baseLayout).toMatch(/IntersectionObserver/);
     expect(baseLayout).toMatch(/prefers-reduced-motion:\s*reduce/);
     expect(globalCss).toMatch(/\.motion-ready\s+\[data-reveal\][^{]*\{[^}]*opacity:\s*0/s);
-    expect(globalCss).toMatch(/\.motion-ready\s+\[data-reveal\]\.is-visible\s*\{[^}]*opacity:\s*1/s);
+    expect(globalCss).toMatch(/\.motion-ready\s+\[data-reveal\]\.is-visible[^\{]*\{[^}]*opacity:\s*1/s);
     expect(globalCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\[data-reveal\][^{]*\{[^}]*opacity:\s*1/s);
     expect(hero).toContain('data-reveal="hero-copy"');
     expect(hero).toContain('data-reveal="hero-portrait"');
@@ -173,17 +173,16 @@ describe('S5 design tokens and local fonts', () => {
   });
 
   it('allows the Hero title and actions to fit within a narrow mobile viewport', () => {
-    const contentClasses = hero.match(/<div class="([^"]*)"[^>]*>\s*<div class="mb-4[\s\S]*?<\/div>/)?.[1] ?? '';
     const titleClasses = hero.match(/<h1 id="hero-title" class="([^"]*)"/)?.[1] ?? '';
     const actionsClasses = hero.match(/<div class="([^"]*)"[^>]*>\s*<a href="#projects"/)?.[1] ?? '';
     const actionLinks = [
       hero.match(/<a href="#projects" class="([^"]*)"/)?.[1],
-      hero.match(/<a href=\{cvLinks\[lang\]\} download class="([^"]*)"/)?.[1],
+      hero.match(/<a data-primary-cv-action href=\{cvLinks\[lang\]\} download class="([^"]*)"/)?.[1],
     ].filter((classes): classes is string => Boolean(classes));
     const mobileFixedWidths = [...hero.matchAll(/max-md:w-\[(\d+)px\]/g)].map(([, width]) => Number(width));
 
-    expect(contentClasses).toContain('min-w-0');
-    expect(contentClasses).toContain('max-lg:w-full');
+    expect(hero).toContain('hero-layout');
+    expect(globalCss).toMatch(/@media \(max-width: 47\.999rem\)[\s\S]*?\.hero-layout\s*\{[^}]*minmax\(0, 1fr\)/);
     expect(titleClasses).toContain('max-md:text-2xl');
     expect(titleClasses).toContain('max-md:break-words');
     expect(actionsClasses).toContain('max-md:flex-col');

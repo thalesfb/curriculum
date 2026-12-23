@@ -55,18 +55,19 @@ describe('cv.json schema validation', () => {
     }
   });
 
-  it('matches the approved PDF summary for the data-engineer role', () => {
-    expect(cvData.summary['data-engineer']).toEqual({
-      pt: 'Profissional com ampla experiência em análise de dados, engenharia de software e automação industrial. Especializado no uso de Python, Power BI, SQL, Django, NGINX e práticas DevOps, com foco na otimização de processos, eficiência operacional e entrega de soluções estratégicas. Proativo, com sólida capacidade de liderança e trabalho em equipe, busca contribuir para projetos inovadores e desafiadores.',
-      en: 'Professional with extensive experience in data analysis, software engineering, and industrial automation. Specialized in Python, Power BI, SQL, Django, NGINX, and DevOps practices, with a focus on process optimization, operational efficiency, and delivering strategic solutions. Proactive with solid leadership capabilities and teamwork skills, seeking to contribute to innovative and challenging projects.',
-      es: 'Full Stack Data Engineer y Founder con historial de entrega de soluciones tecnológicas end-to-end. Especialista en combinar ingeniería de software (Python, Django, NGINX), automatización DevOps e inteligencia de datos para resolver cuellos de botella de negocios. Redujo costos operacionales industriales en hasta un 70% al diseñar sistemas de control automatizados. Sólida experiencia en la construcción de pipelines de Machine Learning reproducibles, aprovechando la visión de negocios para crear arquitecturas escalables que generan impacto financiero y operacional directo.',
-    });
+  it('keeps the data engineer summary aligned across languages', () => {
+    const summary = cvData.summary['data-engineer'];
+    for (const text of Object.values(summary)) {
+      expect(text).toContain('Python');
+      expect(text).toContain('Power BI');
+      expect(text).not.toMatch(/67%|70%/);
+    }
   });
 
   it('keeps approved Portuguese accents in education and summaries', () => {
     expect(cvData.education.map(entry => entry.degree.pt)).toContain('Bacharelado em Ciência da Computação');
     expect(ui.pt['cv.education']).toContain('FORMAÇÃO');
-    expect(cvData.summary['data-engineer'].pt).toContain('Profissional com ampla experiência');
+    expect(cvData.summary['data-engineer'].pt).toContain('Engenheiro de dados e software');
   });
 
   it('has the approved IFC period', () => {
@@ -75,10 +76,9 @@ describe('cv.json schema validation', () => {
     expect(ifc?.display).toBe('completion-date');
   });
 
-  it('marks AWS Academy Cloud Architecting as in progress', () => {
-    const architecting = cvData.certifications.find(certification => certification.name.pt === 'AWS Academy Cloud Architecting');
-    expect(architecting?.provider).toBe('AWS Academy');
-    expect(architecting?.status).toBe('in-progress');
+  it('excludes unfinished AWS training and retains Cloud Foundations', () => {
+    expect(cvData.certifications.some(item => item.name.pt === 'AWS Academy Cloud Architecting')).toBe(false);
+    expect(cvData.certifications.some(item => item.name.pt === 'AWS Academy Graduate – Cloud Foundations')).toBe(true);
   });
 
   it('groups both Latinoware editions and scopes the hours to 2025', () => {
@@ -259,7 +259,7 @@ describe('cv.json schema validation', () => {
     const tbc = cvData.experience.find(entry => entry.company === 'Infopasa (TBC Network EIRELI)');
     const cpel = cvData.experience.find(entry => entry.company === 'CPEL');
     expect(cmaq?.bullets[0].pt).toBe('Implementei controles de estoque que zeraram o tempo de busca de itens e otimizaram o uso do estoque. Usei Google Sheets nas rotinas administrativas e melhorei o recebimento, a conferência, o cadastro, a alocação e a expedição, agilizando o atendimento.');
-    expect(tbc?.bullets[0].pt).toBe('Prestei suporte técnico presencial e remoto na instalação, manutenção e atualização de equipamentos de rede, além de analisar o tráfego de rede.');
+    expect(tbc?.bullets[0].pt).toBe('Prestei atendimento presencial e digital na instalação, no reparo e na atualização de equipamentos de rede e monitorei o tráfego de internet.');
     expect(cmaq?.period).toEqual({ start: '2022-01', end: '2022-04' });
     expect(tbc?.period).toEqual({ start: '2018-11', end: '2019-02' });
     expect(cmaq?.includeInHistory).toBe(true);
@@ -270,50 +270,25 @@ describe('cv.json schema validation', () => {
     expect(cpel?.role.pt).toBe('Full Stack Data Engineer with Software and DevOps Expertise');
   });
 
-  it('omits the Optimizr location and keeps six bullets in all languages', () => {
+  it('describes Optimizr work without naming individual products or adding a location', () => {
     const opt = cvData.experience.find(entry => entry.company === 'OPTIMIZR');
     expect(opt).not.toHaveProperty('location');
-    expect(opt?.bullets.map(bullet => bullet.pt)).toEqual([
-      'Fundei e lidero a Optimizr, consultoria de automação, dados e software sob medida, do diagnóstico de processos ao MVP em produção.',
-      'Mapeio processos (AS-IS/TO-BE) e priorizo automações pelo retorno, com arquitetura adaptada aos sistemas que o cliente já usa.',
-      'Desenvolvo aplicações full-stack (Django, TypeScript/React) com CI/CD, integrações via APIs e automações em Python que eliminam tarefas manuais.',
-      'Construo pipelines de dados e dashboards em Power BI; para clientes corporativos, zerei o tempo de espera na geração de relatórios.',
-      'Entreguei plataformas para varejo, alimentação e comércio: delivery com catálogo de 200+ produtos, gestão unificada de vendas, pedidos, produção e pagamentos, e centralização financeira e operacional.',
-      'Opero a infraestrutura dos clientes em Linux, Docker e NGINX (SSL/TLS), com suporte contínuo e treinamento das equipes.',
-    ]);
-    expect(opt?.bullets.map(bullet => bullet.en)).toEqual([
-      'I founded and lead Optimizr, a consulting firm for automation, data, and custom software, from process diagnosis through an MVP in production.',
-      'I map processes (AS-IS/TO-BE) and prioritize automations by return, with architecture adapted to the systems the client already uses.',
-      'I develop full-stack applications (Django, TypeScript/React) with CI/CD, API integrations, and Python automations that eliminate manual tasks.',
-      'I build data pipelines and Power BI dashboards; for corporate clients, I eliminated wait time for report generation.',
-      'I delivered platforms for retail, food service, and commerce: delivery with a catalog of 200+ products, unified management of sales, orders, production, and payments, and financial and operational centralization.',
-      'I operate clients’ infrastructure on Linux, Docker, and NGINX (SSL/TLS), with ongoing support and team training.',
-    ]);
-    expect(opt?.bullets.map(bullet => bullet.es)).toEqual([
-      'Fundé y lidero Optimizr, una consultoría de automatización, datos y software a medida, desde el diagnóstico de procesos hasta un MVP en producción.',
-      'Mapeo procesos (AS-IS/TO-BE) y priorizo automatizaciones según su retorno, con una arquitectura adaptada a los sistemas que el cliente ya utiliza.',
-      'Desarrollo aplicaciones full-stack (Django, TypeScript/React) con CI/CD, integraciones mediante API y automatizaciones en Python que eliminan tareas manuales.',
-      'Construyo pipelines de datos y dashboards en Power BI; para clientes corporativos, eliminé el tiempo de espera en la generación de informes.',
-      'Entregué plataformas para comercio minorista, alimentación y comercio: delivery con un catálogo de más de 200 productos, gestión unificada de ventas, pedidos, producción y pagos, y centralización financiera y operativa.',
-      'Opero la infraestructura de los clientes en Linux, Docker y NGINX (SSL/TLS), con soporte continuo y capacitación de los equipos.',
-    ]);
-    expect(opt?.bullets).toHaveLength(6);
-    for (const bullet of opt?.bullets ?? []) {
-      expect(bullet.en).toBeTruthy();
-      expect(bullet.es).toBeTruthy();
-      expect(bullet.roles).toEqual(opt?.roles);
+    expect(opt?.bullets).toHaveLength(5);
+    for (const lang of LANGUAGES) {
+      const text = opt?.bullets.map(bullet => bullet[lang]).join(' ');
+      expect(text).not.toMatch(/DomJuan|DeliServe|\bServe\b/i);
+      expect(text).toMatch(/delivery/i);
     }
   });
 
-  it('retains the approved CPEL bullets', () => {
+  it('keeps CPEL results scoped to the production system', () => {
     const cpel = cvData.experience.find(entry => entry.company === 'CPEL');
-    expect(cpel?.bullets.map(bullet => bullet.pt)).toEqual(expect.arrayContaining([
-      'Desenvolvi um sistema de controle de produção que otimizou a eficiência operacional e reduziu desperdícios.',
-      'Criei relatórios digitais que integraram métricas de qualidade, aumentando significativamente os padrões de produção.',
-      'Implementei processos analíticos para monitoramento de energia gerada pela usina hidrelétrica, apoiando decisões estratégicas.',
-      'Desenvolvi dashboards avançados em Power BI para análise de tendências e suporte à alta gestão.',
-      'Projetei um software de gestão integrada, otimizando fluxos de trabalho e comunicação entre setores.',
-    ]));
+    for (const lang of LANGUAGES) {
+      const text = cpel?.bullets.map(bullet => bullet[lang]).join(' ');
+      for (const term of ['67%', '70%', '2023', 'Genesis', 'PostgreSQL', 'Power Query', 'DAX', 'Docker']) {
+        expect(text).toContain(term);
+      }
+    }
   });
 
   it('removes client counts and the retail client identity from CV content', () => {

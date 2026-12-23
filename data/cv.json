@@ -57,29 +57,29 @@
   },
   "summary": {
     "data-engineer": {
-      "pt": "Profissional com ampla experiência em análise de dados, engenharia de software e automação industrial. Especializado no uso de Python, Power BI, SQL, Django, NGINX e práticas DevOps, com foco na otimização de processos, eficiência operacional e entrega de soluções estratégicas. Proativo, com sólida capacidade de liderança e trabalho em equipe, busca contribuir para projetos inovadores e desafiadores.",
-      "en": "Professional with extensive experience in data analysis, software engineering, and industrial automation. Specialized in Python, Power BI, SQL, Django, NGINX, and DevOps practices, with a focus on process optimization, operational efficiency, and delivering strategic solutions. Proactive with solid leadership capabilities and teamwork skills, seeking to contribute to innovative and challenging projects.",
-      "es": "Full Stack Data Engineer y Founder con historial de entrega de soluciones tecnológicas end-to-end. Especialista en combinar ingeniería de software (Python, Django, NGINX), automatización DevOps e inteligencia de datos para resolver cuellos de botella de negocios. Redujo costos operacionales industriales en hasta un 70% al diseñar sistemas de control automatizados. Sólida experiencia en la construcción de pipelines de Machine Learning reproducibles, aprovechando la visión de negocios para crear arquitecturas escalables que generan impacto financiero y operacional directo."
+      "pt": "Engenheiro de dados e software com experiência em automação industrial. Desenvolvo pipelines em Python e SQL, dashboards em Power BI e aplicações Django para conectar dados de produção, qualidade e energia às decisões operacionais.",
+      "en": "Data and software engineer with industrial automation experience. I build Python and SQL pipelines, Power BI dashboards, and Django applications that connect production, quality, and energy data to operational decisions.",
+      "es": "Ingeniero de datos y software con experiencia en automatización industrial. Desarrollo pipelines en Python y SQL, dashboards en Power BI y aplicaciones Django que conectan datos de producción, calidad y energía con las decisiones operativas."
     },
     "backend": {
-      "pt": "Desenvolvedor backend com atuação em soluções de software para empresas e automação de processos industriais. Trabalho com Python, Django REST Framework, Java e Spring Boot, além de React, TypeScript e Docker, conectando necessidades de negócio à implementação técnica.",
-      "en": "Backend developer working on business software and industrial process automation. I work with Python, Django REST Framework, Java and Spring Boot, as well as React, TypeScript, and Docker, connecting business needs to technical implementation.",
-      "es": "Desarrollador backend con actuación en soluciones de software para empresas y automatización de procesos industriales. Trabajo con Python, Django REST Framework, Java y Spring Boot, además de React, TypeScript y Docker, conectando las necesidades del negocio con la implementación técnica."
+      "pt": "Desenvolvedor backend de sistemas de gestão e automação industrial. Implemento APIs com Python e Django REST Framework, integrações com PostgreSQL e interfaces React/TypeScript, além de soluções Java com Spring Boot.",
+      "en": "Backend developer for management systems and industrial automation. I implement APIs with Python and Django REST Framework, PostgreSQL integrations, React/TypeScript interfaces, and Java solutions with Spring Boot.",
+      "es": "Desarrollador backend de sistemas de gestión y automatización industrial. Implemento API con Python y Django REST Framework, integraciones con PostgreSQL, interfaces React/TypeScript y soluciones Java con Spring Boot."
     },
     "devops": {
-      "pt": "Engenheiro DevOps com atuação em infraestrutura e automação para aplicações e empresas. Trabalho com Linux, Docker, NGINX, Ansible e GitHub Actions, conectando necessidades operacionais à implantação de soluções técnicas.",
-      "en": "DevOps engineer working on infrastructure and automation for applications and businesses. I work with Linux, Docker, NGINX, Ansible, and GitHub Actions, connecting operational needs to technical solutions.",
-      "es": "Ingeniero DevOps con actuación en infraestructura y automatización para aplicaciones y empresas. Trabajo con Linux, Docker, NGINX, Ansible y GitHub Actions, conectando las necesidades operativas con la implementación de soluciones técnicas."
+      "pt": "Engenheiro DevOps com experiência em infraestrutura Linux, contêineres Docker, NGINX e automação com Ansible. Integro CI/CD e operação de aplicações para apoiar entregas e suporte contínuo.",
+      "en": "DevOps engineer experienced in Linux infrastructure, Docker containers, NGINX, and Ansible automation. I integrate CI/CD and application operations to support delivery and ongoing support.",
+      "es": "Ingeniero DevOps con experiencia en infraestructura Linux, contenedores Docker, NGINX y automatización con Ansible. Integro CI/CD y la operación de aplicaciones para apoyar las entregas y el soporte continuo."
     },
     "management": {
-      "pt": "Líder técnico e consultor com atuação em gestão de tecnologia, consultoria em TI, relatórios digitais, dashboards e treinamento em informática. Conecto necessidades do negócio a soluções técnicas e apoio operações e decisões de gestão.",
-      "en": "Technical leader and consultant working in technology management, IT consulting, digital reporting, dashboards, and computer training. I connect business needs to technical solutions and support operations and management decisions.",
-      "es": "Líder técnico y consultor con actuación en gestión de tecnología, consultoría de TI, informes digitales, dashboards y capacitación informática. Conecto las necesidades del negocio con soluciones técnicas y apoyo las operaciones y decisiones de gestión."
+      "pt": "Líder técnico e consultor de TI. Mapeio processos, priorizo automações e conecto relatórios e dashboards às rotinas de operação e gestão.",
+      "en": "Technical leader and IT consultant. I map processes, prioritize automation, and connect reports and dashboards to operations and management routines.",
+      "es": "Líder técnico y consultor de TI. Mapeo procesos, priorizo automatizaciones y conecto informes y dashboards con las rutinas de operación y gestión."
     },
     "frontend": {
-      "pt": "Desenvolvedor frontend com conhecimentos em React, Astro, TypeScript, Tailwind CSS e sistemas de design. Trabalho na construção de interfaces para produtos digitais, conectando necessidades de usuários a soluções técnicas.",
-      "en": "Frontend developer with knowledge of React, Astro, TypeScript, Tailwind CSS, and design systems. I build interfaces for digital products, connecting user needs to technical solutions.",
-      "es": "Desarrollador frontend con conocimientos de React, Astro, TypeScript, Tailwind CSS y sistemas de diseño. Trabajo en la construcción de interfaces para productos digitales, conectando las necesidades de los usuarios con soluciones técnicas."
+      "pt": "Desenvolvedor frontend com experiência em interfaces de gestão com React e TypeScript. Trabalho com Astro, Tailwind CSS e sistemas de design para construir interfaces responsivas.",
+      "en": "Frontend developer experienced in management interfaces with React and TypeScript. I use Astro, Tailwind CSS, and design systems to build responsive interfaces.",
+      "es": "Desarrollador frontend con experiencia en interfaces de gestión con React y TypeScript. Trabajo con Astro, Tailwind CSS y sistemas de diseño para construir interfaces adaptables."
     }
   },
   "heroSubtitle": {
@@ -280,9 +280,9 @@
       ],
       "bullets": [
         {
-          "pt": "Fundei e lidero a Optimizr, consultoria de automação, dados e software sob medida, do diagnóstico de processos ao MVP em produção.",
-          "en": "I founded and lead Optimizr, a consulting firm for automation, data, and custom software, from process diagnosis through an MVP in production.",
-          "es": "Fundé y lidero Optimizr, una consultoría de automatización, datos y software a medida, desde el diagnóstico de procesos hasta un MVP en producción.",
+          "pt": "Fundei e lidero a Optimizr, consultoria de automação, dados e software sob medida. Mapeio processos AS-IS/TO-BE e priorizo soluções pelo retorno e pela integração aos sistemas existentes.",
+          "en": "I founded and lead Optimizr, a consulting firm for automation, data, and custom software. I map AS-IS/TO-BE processes and prioritize solutions by return and fit with existing systems.",
+          "es": "Fundé y lidero Optimizr, una consultoría de automatización, datos y software a medida. Mapeo procesos AS-IS/TO-BE y priorizo soluciones por su retorno e integración con los sistemas existentes.",
           "roles": [
             "data-engineer",
             "backend",
@@ -291,9 +291,9 @@
           ]
         },
         {
-          "pt": "Mapeio processos (AS-IS/TO-BE) e priorizo automações pelo retorno, com arquitetura adaptada aos sistemas que o cliente já usa.",
-          "en": "I map processes (AS-IS/TO-BE) and prioritize automations by return, with architecture adapted to the systems the client already uses.",
-          "es": "Mapeo procesos (AS-IS/TO-BE) y priorizo automatizaciones según su retorno, con una arquitectura adaptada a los sistemas que el cliente ya utiliza.",
+          "pt": "Desenvolvo soluções para delivery e gestão operacional de pedidos e vendas.",
+          "en": "I develop delivery solutions and tools for managing orders and sales.",
+          "es": "Desarrollo soluciones de delivery y herramientas para gestionar pedidos y ventas.",
           "roles": [
             "data-engineer",
             "backend",
@@ -302,9 +302,9 @@
           ]
         },
         {
-          "pt": "Desenvolvo aplicações full-stack (Django, TypeScript/React) com CI/CD, integrações via APIs e automações em Python que eliminam tarefas manuais.",
-          "en": "I develop full-stack applications (Django, TypeScript/React) with CI/CD, API integrations, and Python automations that eliminate manual tasks.",
-          "es": "Desarrollo aplicaciones full-stack (Django, TypeScript/React) con CI/CD, integraciones mediante API y automatizaciones en Python que eliminan tareas manuales.",
+          "pt": "Construo pipelines de dados e dashboards em Power BI; em projetos corporativos, eliminei o tempo de espera na geração de relatórios.",
+          "en": "I build data pipelines and Power BI dashboards; in corporate projects, I eliminated wait time for report generation.",
+          "es": "Construyo pipelines de datos y dashboards en Power BI; en proyectos corporativos eliminé el tiempo de espera para generar informes.",
           "roles": [
             "data-engineer",
             "backend",
@@ -313,9 +313,9 @@
           ]
         },
         {
-          "pt": "Construo pipelines de dados e dashboards em Power BI; para clientes corporativos, zerei o tempo de espera na geração de relatórios.",
-          "en": "I build data pipelines and Power BI dashboards; for corporate clients, I eliminated wait time for report generation.",
-          "es": "Construyo pipelines de datos y dashboards en Power BI; para clientes corporativos, eliminé el tiempo de espera en la generación de informes.",
+          "pt": "Desenvolvo aplicações Django e React/TypeScript com APIs, CI/CD e automações em Python para reduzir tarefas manuais.",
+          "en": "I develop Django and React/TypeScript applications with APIs, CI/CD, and Python automation to reduce manual tasks.",
+          "es": "Desarrollo aplicaciones Django y React/TypeScript con API, CI/CD y automatizaciones en Python para reducir tareas manuales.",
           "roles": [
             "data-engineer",
             "backend",
@@ -324,20 +324,9 @@
           ]
         },
         {
-          "pt": "Entreguei plataformas para varejo, alimentação e comércio: delivery com catálogo de 200+ produtos, gestão unificada de vendas, pedidos, produção e pagamentos, e centralização financeira e operacional.",
-          "en": "I delivered platforms for retail, food service, and commerce: delivery with a catalog of 200+ products, unified management of sales, orders, production, and payments, and financial and operational centralization.",
-          "es": "Entregué plataformas para comercio minorista, alimentación y comercio: delivery con un catálogo de más de 200 productos, gestión unificada de ventas, pedidos, producción y pagos, y centralización financiera y operativa.",
-          "roles": [
-            "data-engineer",
-            "backend",
-            "devops",
-            "management"
-          ]
-        },
-        {
-          "pt": "Opero a infraestrutura dos clientes em Linux, Docker e NGINX (SSL/TLS), com suporte contínuo e treinamento das equipes.",
-          "en": "I operate clients’ infrastructure on Linux, Docker, and NGINX (SSL/TLS), with ongoing support and team training.",
-          "es": "Opero la infraestructura de los clientes en Linux, Docker y NGINX (SSL/TLS), con soporte continuo y capacitación de los equipos.",
+          "pt": "Opero infraestrutura de clientes em Linux, Docker e NGINX (SSL/TLS), com suporte contínuo e treinamento das equipes.",
+          "en": "I operate client infrastructure on Linux, Docker, and NGINX (SSL/TLS), with ongoing support and team training.",
+          "es": "Opero infraestructura de clientes en Linux, Docker y NGINX (SSL/TLS), con soporte continuo y capacitación de equipos.",
           "roles": [
             "data-engineer",
             "backend",
@@ -371,9 +360,9 @@
       ],
       "bullets": [
         {
-          "pt": "Desenvolvi um sistema de controle de produção que otimizou a eficiência operacional e reduziu desperdícios.",
-          "en": "Developed a production control system that optimized operational efficiency and reduced waste.",
-          "es": "Desarrollé un sistema de control de producción que optimizó la eficiencia operativa y redujo los desperdicios.",
+          "pt": "Desenvolvi um sistema de controle de produção para registrar e acompanhar dados operacionais da usina.",
+          "en": "I developed a production control system to record and track the plant’s operational data.",
+          "es": "Desarrollé un sistema de control de producción para registrar y seguir los datos operativos de la planta.",
           "roles": [
             "data-engineer",
             "backend",
@@ -382,36 +371,36 @@
           ]
         },
         {
-          "pt": "Criei relatórios digitais que integraram métricas de qualidade, aumentando significativamente os padrões de produção.",
-          "en": "Created digital reports integrating quality metrics, significantly raising production standards.",
-          "es": "Creé informes digitales que integraron métricas de calidad y elevaron significativamente los estándares de producción.",
+          "pt": "Criei relatórios de qualidade e produção em Power BI para acompanhar indicadores e apoiar a gestão.",
+          "en": "I created quality and production reports in Power BI to track indicators and support management.",
+          "es": "Creé informes de calidad y producción en Power BI para seguir indicadores y apoyar a la gestión.",
           "roles": [
             "data-engineer",
             "management"
           ]
         },
         {
-          "pt": "Implementei processos analíticos para monitoramento de energia gerada pela usina hidrelétrica, apoiando decisões estratégicas.",
-          "en": "Implemented analytical processes to monitor energy generated by the hydroelectric plant, supporting strategic decisions.",
-          "es": "Implementé procesos analíticos para monitorear la energía generada por la central hidroeléctrica, apoyando decisiones estratégicas.",
+          "pt": "Desenvolvi dashboards de geração, consumo, venda e economia de energia para análise operacional.",
+          "en": "I developed dashboards for energy generation, consumption, sales, and savings for operational analysis.",
+          "es": "Desarrollé dashboards de generación, consumo, venta y ahorro de energía para el análisis operativo.",
           "roles": [
             "data-engineer",
             "management"
           ]
         },
         {
-          "pt": "Desenvolvi dashboards avançados em Power BI para análise de tendências e suporte à alta gestão.",
-          "en": "Developed advanced Power BI dashboards for trend analysis and executive management support.",
-          "es": "Desarrollé dashboards avanzados en Power BI para el análisis de tendencias y el apoyo a la alta dirección.",
+          "pt": "Integrei dados com Python, SQL, Power Query (M) e DAX para preparar indicadores e analisar tendências no Power BI.",
+          "en": "I integrated data with Python, SQL, Power Query (M), and DAX to prepare indicators and analyze trends in Power BI.",
+          "es": "Integré datos con Python, SQL, Power Query (M) y DAX para preparar indicadores y analizar tendencias en Power BI.",
           "roles": [
             "data-engineer",
             "management"
           ]
         },
         {
-          "pt": "Projetei um software de gestão integrada, otimizando fluxos de trabalho e comunicação entre setores.",
-          "en": "Designed integrated management software, optimizing workflows and communication between departments.",
-          "es": "Diseñé un software de gestión integrada, optimizando flujos de trabajo y comunicación entre departamentos.",
+          "pt": "Desenvolvi o ERP integrado com Django/DRF, React/TypeScript e PostgreSQL, incluindo integrações com o Genesis para clientes, fornecedores, produtos, pedidos e notas fiscais.",
+          "en": "I developed the integrated ERP with Django/DRF, React/TypeScript, and PostgreSQL, including Genesis integrations for customers, suppliers, products, orders, and invoices.",
+          "es": "Desarrollé el ERP integrado con Django/DRF, React/TypeScript y PostgreSQL, con integraciones Genesis para clientes, proveedores, productos, pedidos y facturas.",
           "roles": [
             "backend",
             "management",
@@ -419,9 +408,9 @@
           ]
         },
         {
-          "pt": "Reduzi em 67% o custo químico direto e em 70% o custo de produtos da ETE (2023), desenvolvendo um sistema de controle de produção integrado a Excel VBA, Power Query (M) e Power BI (DAX).",
-          "en": "Reduced direct chemical costs by 67% and wastewater treatment product costs by 70% in 2023 by developing a production control system integrated with Excel VBA, Power Query (M), and Power BI (DAX).",
-          "es": "Reduje en un 67% el costo químico directo y en un 70% el costo de productos de la ETE en 2023, mediante el desarrollo de un sistema de control de producción integrado con Excel VBA, Power Query (M) y Power BI (DAX).",
+          "pt": "Reduzi em 67% o custo químico direto e em 70% o custo de produtos da ETE em 2023 com o sistema de controle de produção integrado a Excel VBA, Power Query (M) e Power BI (DAX).",
+          "en": "I reduced direct chemical costs by 67% and wastewater treatment product costs by 70% in 2023 with the production control system integrated with Excel VBA, Power Query (M), and Power BI (DAX).",
+          "es": "Reduje el costo químico directo en un 67% y el costo de productos de la ETE en un 70% en 2023 con el sistema de control de producción integrado con Excel VBA, Power Query (M) y Power BI (DAX).",
           "roles": [
             "data-engineer",
             "backend",
@@ -429,9 +418,9 @@
           ]
         },
         {
-          "pt": "Desenvolvi soluções para os sistemas da CPEL com Python, Django REST Framework, PostgreSQL, React e TypeScript, usando Docker nos serviços.",
-          "en": "Developed solutions for CPEL systems with Python, Django REST Framework, PostgreSQL, React, and TypeScript, using Docker for services.",
-          "es": "Desarrollé soluciones para los sistemas de CPEL con Python, Django REST Framework, PostgreSQL, React y TypeScript, usando Docker en los servicios.",
+          "pt": "Disponibilizei serviços do ERP em contêineres Docker para executar o backend e as interfaces da aplicação.",
+          "en": "I ran ERP services in Docker containers for the application backend and interfaces.",
+          "es": "Ejecuté servicios del ERP en contenedores Docker para el backend y las interfaces de la aplicación.",
           "roles": [
             "data-engineer",
             "backend",
@@ -493,9 +482,9 @@
       ],
       "bullets": [
         {
-          "pt": "Prestei suporte técnico presencial e remoto na instalação, manutenção e atualização de equipamentos de rede, além de analisar o tráfego de rede.",
-          "en": "Provided on-site and remote technical support for the installation, maintenance, and upgrading of network equipment, and analyzed network traffic.",
-          "es": "Brindé soporte técnico presencial y remoto para la instalación, el mantenimiento y la actualización de equipos de red, además de analizar el tráfico de red.",
+          "pt": "Prestei atendimento presencial e digital na instalação, no reparo e na atualização de equipamentos de rede e monitorei o tráfego de internet.",
+          "en": "Provided on-site and digital support for installing, repairing, and updating network equipment, and monitored internet traffic.",
+          "es": "Brindé soporte presencial y digital para instalar, reparar y actualizar equipos de red y monitoreé el tráfico de internet.",
           "roles": [
             "devops"
           ]
@@ -816,7 +805,9 @@
         "start": "2026-09",
         "end": "2026-12"
       },
-      "roles": ["data-engineer"]
+      "roles": [
+        "data-engineer"
+      ]
     },
     {
       "name": {
@@ -1580,22 +1571,6 @@
       },
       "provider": "Techstars",
       "date": "2025-05",
-      "roles": [
-        "data-engineer",
-        "backend",
-        "devops",
-        "management",
-        "frontend"
-      ]
-    },
-    {
-      "name": {
-        "pt": "AWS Academy Cloud Architecting",
-        "en": "AWS Academy Cloud Architecting",
-        "es": "AWS Academy Cloud Architecting"
-      },
-      "provider": "AWS Academy",
-      "status": "in-progress",
       "roles": [
         "data-engineer",
         "backend",
