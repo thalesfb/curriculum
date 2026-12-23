@@ -115,15 +115,14 @@ body {
 }
 
 @media (max-width: 47.999rem) {
-  .hero-layout { position: relative; grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .hero-layout [data-reveal="hero-copy"] > :first-child,
-  .hero-layout h1 > span:first-child { padding-right: 5.25rem; }
+  .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .hero-layout [data-reveal="hero-copy"] {
+    grid-row: 2;
+    text-align: center;
+  }
   .hero-portrait {
-    position: absolute;
-    top: 2.5rem;
-    right: 1.5rem;
-    width: 4.5rem;
-    padding: 0.2rem;
+    grid-row: 1;
+    width: min(100%, 13rem);
   }
 }
 

@@ -3,6 +3,14 @@ import { readFileSync } from 'node:fs';
 import cv from '../../data/cv.json';
 
 describe('evidence-led portfolio', () => {
+  it('centers a prominent portrait above the mobile hero copy', () => {
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    const mobile = css.match(/@media \(max-width: 47\.999rem\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+    expect(mobile).toMatch(/\.hero-portrait\s*\{[^}]*grid-row:\s*1/);
+    expect(mobile).toMatch(/\.hero-portrait\s*\{[^}]*width:\s*min\(100%,\s*13rem\)/);
+    expect(mobile).not.toMatch(/position:\s*absolute|padding-right:/);
+  });
+
   it('excludes the unfinished course and retains the completed AWS course', () => {
     expect(cv.certifications.some(item => item.name.pt === 'AWS Academy Cloud Architecting')).toBe(false);
     expect(cv.certifications.some(item => item.name.pt === 'AWS Academy Graduate – Cloud Foundations')).toBe(true);
