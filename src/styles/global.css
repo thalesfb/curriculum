@@ -170,6 +170,19 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  [data-content-motion].content-entered {
+    animation: content-enter 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  [data-content-motion].content-entered:focus-within {
+    animation: none;
+  }
+
+  @keyframes content-enter {
+    from { opacity: 0.85; transform: translateY(0.75rem); }
+    to { opacity: 1; transform: none; }
+  }
+
   .section-heading.section-entered {
     animation: section-heading-in 320ms cubic-bezier(0.23, 1, 0.32, 1);
   }

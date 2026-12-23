@@ -136,6 +136,20 @@ const isProd = import.meta.env.PROD;
         headings.forEach((heading) => headingObserver.observe(heading));
       }
 
+      const contentGroups = document.querySelectorAll('[data-content-motion]');
+      if (supportsObserver && supportsMotion && contentGroups.length) {
+        const contentObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            if (!entry.target.matches(':focus-within')) {
+              entry.target.classList.add('content-entered');
+            }
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+        contentGroups.forEach((group) => contentObserver.observe(group));
+      }
+
       const contactFab = document.querySelector('[data-contact-fab]');
       if (contactFab instanceof HTMLAnchorElement) {
         const controls = Array.from(document.querySelectorAll('main a, main button, main input, main textarea, main select, main summary'));
