@@ -189,15 +189,23 @@ body {
     to { transform: none; }
   }
 
-  .motion-ready [data-reveal="hero-portrait"] {
-    transition:
-      opacity 280ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  .hero-portrait-image {
+    animation: portrait-enter 700ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .motion-ready [data-reveal="hero-portrait"]:not(.is-visible) {
-    transform: translateY(0.75rem) scale(0.97);
-    transform-origin: bottom center;
+  @keyframes portrait-enter {
+    from { opacity: 0.65; transform: translateY(1rem) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-portrait-image img {
+      transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .hero-portrait-image img:hover {
+      transform: translateY(-0.25rem) scale(1.015);
+    }
   }
 }
 

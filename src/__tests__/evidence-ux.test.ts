@@ -15,7 +15,7 @@ describe('evidence-led portfolio', () => {
     expect(portrait).not.toMatch(/border|padding/);
     const portraitImage = css.match(/\.hero-portrait-image\s*\{([^}]*)\}/)?.[1] ?? '';
     expect(portraitImage).not.toMatch(/background|border-radius/);
-    expect(css).toMatch(/\[data-reveal="hero-portrait"\]:not\(\.is-visible\)[^{]*\{[^}]*scale\(0\.97\)/s);
+    expect(css).toMatch(/@keyframes portrait-enter\s*\{[^}]*scale\(0\.97\)/s);
   });
 
   it('excludes the unfinished course and retains the completed AWS course', () => {
