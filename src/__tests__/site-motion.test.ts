@@ -24,10 +24,17 @@ describe('site motion', () => {
     expect(css).toMatch(/prefers-reduced-motion:\s*no-preference/);
   });
 
-  it('keeps reading content visible without scroll-triggered reveals', () => {
+  it('animates content groups as they enter without hiding them first', () => {
     for (const section of ['About', 'Experience', 'Projects', 'Services', 'Contact']) {
-      expect(source(`src/components/${section}.astro`)).not.toContain('data-reveal');
+      expect(source(`src/components/${section}.astro`)).toContain('data-content-motion');
     }
+    const layout = source('src/layouts/BaseLayout.astro');
+    const css = source('src/styles/global.css');
+    expect(layout).toContain("querySelectorAll('[data-content-motion]')");
+    expect(layout).toContain("classList.add('content-entered')");
+    expect(css).toMatch(/\[data-content-motion\]\.content-entered[^\{]*\{[^}]*animation:/);
+    expect(css).toMatch(/@keyframes content-enter/);
+    expect(css).not.toMatch(/\[data-content-motion\][^\{]*\{[^}]*opacity:\s*0(?:\s*;|\s*\})/);
   });
 
   it('avoids decorative scaling and shadows on non-interactive surfaces', () => {

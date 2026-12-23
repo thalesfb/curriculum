@@ -21,7 +21,7 @@ const services = (cvData.services ?? []) as ServiceEntry[];
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
       {services.map((s, index) => (
-        <article class={`rounded-xl border border-brand-green/40 bg-bg-card p-10 flex flex-col items-center text-center gap-3 shadow-sm max-md:p-8 ${index === services.length - 1 && services.length % 2 === 1 ? 'lg:col-span-2 xl:col-span-1' : ''}`}>
+        <article data-content-motion class={`rounded-xl border border-brand-green/40 bg-bg-card p-10 flex flex-col items-center text-center gap-3 shadow-sm max-md:p-8 ${index === services.length - 1 && services.length % 2 === 1 ? 'lg:col-span-2 xl:col-span-1' : ''}`}>
           <img src={s.icon} alt="" width="48" height="48" class="mb-2">
           <h3 class="font-display text-xl font-semibold text-text-primary leading-snug">{s.title[lang as 'pt' | 'en' | 'es']}</h3>
           <p class="text-text-secondary leading-relaxed">{s.description[lang as 'pt' | 'en' | 'es']}</p>
