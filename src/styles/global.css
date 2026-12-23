@@ -92,6 +92,41 @@ body {
 /* Libertinus has a small x-height; match the visual size of the previous display face. */
 .font-display { font-size-adjust: 0.5; }
 
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.hero-portrait {
+  justify-self: center;
+  width: min(100%, 25rem);
+  padding: 0.65rem;
+  border: 1px solid var(--color-border-card);
+  border-radius: 50%;
+}
+
+.hero-portrait-image { aspect-ratio: 1; }
+
+.featured-project {
+  border-top: 3px solid var(--color-brand-green);
+  background: color-mix(in srgb, var(--color-brand-green) 5%, var(--color-bg-card));
+}
+
+@media (max-width: 47.999rem) {
+  .hero-layout { position: relative; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-layout [data-reveal="hero-copy"] > :first-child,
+  .hero-layout h1 > span:first-child { padding-right: 5.25rem; }
+  .hero-portrait {
+    position: absolute;
+    top: 2.5rem;
+    right: 1.5rem;
+    width: 4.5rem;
+    padding: 0.2rem;
+  }
+}
+
 .section-heading {
   display: flex;
   align-items: center;
@@ -120,11 +155,12 @@ body {
   opacity: 0;
   transform: translateY(0.75rem);
   transition:
-    opacity 500ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 300ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.motion-ready [data-reveal].is-visible {
+.motion-ready [data-reveal].is-visible,
+.motion-ready [data-reveal]:focus-within {
   opacity: 1;
   transform: none;
 }
