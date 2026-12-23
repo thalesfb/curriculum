@@ -3,12 +3,17 @@ import { readFileSync } from 'node:fs';
 import cv from '../../data/cv.json';
 
 describe('evidence-led portfolio', () => {
-  it('centers a prominent portrait above the mobile hero copy', () => {
+  it('shows a larger unframed portrait with a restrained entrance', () => {
     const css = readFileSync('src/styles/global.css', 'utf8');
+    const hero = readFileSync('src/components/Hero.astro', 'utf8');
     const mobile = css.match(/@media \(max-width: 47\.999rem\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
     expect(mobile).toMatch(/\.hero-portrait\s*\{[^}]*grid-row:\s*1/);
-    expect(mobile).toMatch(/\.hero-portrait\s*\{[^}]*width:\s*min\(100%,\s*13rem\)/);
+    expect(mobile).toMatch(/\.hero-portrait\s*\{[^}]*width:\s*min\(100%,\s*18rem\)/);
     expect(mobile).not.toMatch(/position:\s*absolute|padding-right:/);
+    expect(hero).not.toMatch(/hero-portrait-image[^\n]*rounded-full|object-cover rounded-full/);
+    const portrait = css.match(/\.hero-portrait\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(portrait).not.toMatch(/border|padding/);
+    expect(css).toMatch(/\[data-reveal="hero-portrait"\]:not\(\.is-visible\)[^{]*\{[^}]*scale\(0\.97\)/s);
   });
 
   it('excludes the unfinished course and retains the completed AWS course', () => {
