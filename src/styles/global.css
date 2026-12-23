@@ -170,15 +170,42 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-ready [data-reveal="hero-portrait"] {
-    transition:
-      opacity 280ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  .section-heading.section-entered {
+    animation: section-heading-in 320ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .motion-ready [data-reveal="hero-portrait"]:not(.is-visible) {
-    transform: translateY(0.75rem) scale(0.97);
-    transform-origin: bottom center;
+  @keyframes section-heading-in {
+    from { opacity: 0.8; transform: translateY(0.6rem); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .section-heading.section-entered::before {
+    animation: section-accent-in 360ms cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: center;
+  }
+
+  @keyframes section-accent-in {
+    from { transform: scaleY(0.55); }
+    to { transform: none; }
+  }
+
+  .hero-portrait-image {
+    animation: portrait-enter 700ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes portrait-enter {
+    from { opacity: 0.65; transform: translateY(1rem) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-portrait-image img {
+      transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .hero-portrait-image img:hover {
+      transform: translateY(-0.25rem) scale(1.015);
+    }
   }
 }
 

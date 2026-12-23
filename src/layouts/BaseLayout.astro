@@ -120,6 +120,22 @@ const isProd = import.meta.env.PROD;
         document.documentElement.classList.add('motion-ready');
       }
 
+      const headings = document.querySelectorAll('.section-heading');
+      if (supportsObserver && supportsMotion && headings.length) {
+        const headingObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const section = entry.target.closest('section');
+            // Anchor navigation should land immediately on a stable heading.
+            if (!section || !section.id || window.location.hash !== '#' + section.id) {
+              entry.target.classList.add('section-entered');
+            }
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.2 });
+        headings.forEach((heading) => headingObserver.observe(heading));
+      }
+
       const contactFab = document.querySelector('[data-contact-fab]');
       if (contactFab instanceof HTMLAnchorElement) {
         const controls = Array.from(document.querySelectorAll('main a, main button, main input, main textarea, main select, main summary'));

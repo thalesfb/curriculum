@@ -4,6 +4,26 @@ import { describe, expect, it } from 'vitest';
 const source = (path: string) => readFileSync(path, 'utf8');
 
 describe('site motion', () => {
+  it('gives the portrait its own reduced-motion-aware entrance and hover', () => {
+    const hero = source('src/components/Hero.astro');
+    const css = source('src/styles/global.css');
+    expect(hero).not.toContain('data-reveal="hero-portrait"');
+    expect(css).toMatch(/\.hero-portrait-image\s*\{[^}]*animation:\s*portrait-enter/);
+    expect(css).toMatch(/\.hero-portrait-image img:hover\s*\{[^}]*transform:/);
+    expect(css).toMatch(/@keyframes portrait-enter/);
+    expect(css).toMatch(/prefers-reduced-motion:\s*no-preference/);
+  });
+
+  it('animates section headings once without hiding their content', () => {
+    const layout = source('src/layouts/BaseLayout.astro');
+    const css = source('src/styles/global.css');
+    expect(layout).toContain("querySelectorAll('.section-heading')");
+    expect(layout).toContain("classList.add('section-entered')");
+    expect(css).toMatch(/@keyframes section-heading-in/);
+    expect(css).toMatch(/\.section-heading\.section-entered\s*\{[^}]*animation:/);
+    expect(css).toMatch(/prefers-reduced-motion:\s*no-preference/);
+  });
+
   it('keeps reading content visible without scroll-triggered reveals', () => {
     for (const section of ['About', 'Experience', 'Projects', 'Services', 'Contact']) {
       expect(source(`src/components/${section}.astro`)).not.toContain('data-reveal');

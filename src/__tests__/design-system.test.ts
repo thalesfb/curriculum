@@ -161,7 +161,8 @@ describe('S5 design tokens and local fonts', () => {
     expect(globalCss).toMatch(/\.motion-ready\s+\[data-reveal\]\.is-visible[^\{]*\{[^}]*opacity:\s*1/s);
     expect(globalCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\[data-reveal\][^{]*\{[^}]*opacity:\s*1/s);
     expect(hero).toContain('data-reveal="hero-copy"');
-    expect(hero).toContain('data-reveal="hero-portrait"');
+    expect(hero).not.toContain('data-reveal="hero-portrait"');
+    expect(globalCss).toMatch(/\.hero-portrait-image\s*\{[^}]*animation:\s*portrait-enter/);
   });
 
   it('keeps the floating contact action from covering the hero actions on compact screens', () => {
