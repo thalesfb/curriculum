@@ -302,23 +302,16 @@ class GeneratedPdfTests(unittest.TestCase):
                 ).stdout
                 self.assertEqual(published, generated, f"Published {language} PDF is stale relative to cv.json")
 
-    def test_ongoing_aws_certification_has_localized_status_and_no_date(self):
-        aws = next(item for item in DATA["certifications"] if item["name"]["pt"] == "AWS Academy Cloud Architecting")
-        self.assertEqual(aws["status"], "in-progress")
-        self.assertNotIn("date", aws)
-
+    def test_unfinished_aws_course_is_not_published(self):
+        self.assertFalse(any(item["name"]["pt"] == "AWS Academy Cloud Architecting" for item in DATA["certifications"]))
         for language, filename in OUTPUTS.items():
             with self.subTest(language=language):
-                lines = subprocess.run(
-                    ["pdftotext", "-enc", "UTF-8", "-raw", str(self.output_dir / filename), "-"],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                    encoding="utf-8",
-                ).stdout.splitlines()
-                aws_line = next((" ".join(tokens(line)) for line in lines if localized(aws["name"], language) in line), "")
-                self.assertIn(" ".join(tokens(CERTIFICATION_STATUS_LABELS[language])), aws_line)
-
+                extracted = subprocess.run(
+                    ["pdftotext", "-enc", "UTF-8", str(self.output_dir / filename), "-"],
+                    check=True, capture_output=True, text=True, encoding="utf-8",
+                ).stdout
+                self.assertNotIn("AWS Academy Cloud Architecting", extracted)
+                self.assertIn("AWS Academy Graduate", extracted)
 
     def test_latinoware_is_one_entry_with_2025_hours_and_both_editions(self):
         items = [item for item in DATA["certifications"] if item["name"]["pt"].startswith("Latinoware")]
@@ -341,7 +334,7 @@ class GeneratedPdfTests(unittest.TestCase):
 
     def test_non_alura_certifications_are_sorted_pending_then_dated_descending(self):
         expected = [
-            "AWS Academy Cloud Architecting",
+            "Elipse E3",
             "AWS Academy Graduate – Cloud Foundations",
             "Latinoware",
             "Techstars Startup Weekend Videira 2025",
