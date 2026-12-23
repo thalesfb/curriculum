@@ -47,7 +47,7 @@ describe('S5 visual identity refinements', () => {
   });
 
   it('keeps the three service cards on one row at XL widths', () => {
-    expect(source('src/components/Services.astro')).toContain('lg:col-start-2 xl:col-start-auto');
+    expect(source('src/components/Services.astro')).toContain('lg:col-span-2 xl:col-span-1');
   });
 
   it.skipIf(!hasBuild)('renders the refinements on all language routes', () => {

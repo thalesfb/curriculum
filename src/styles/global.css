@@ -77,7 +77,7 @@
 }
 
 /* Base */
-html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: hidden; color-scheme: light dark; }
+html { scroll-behavior: auto; scroll-padding-top: 80px; overflow-x: hidden; color-scheme: light dark; }
 html.dark { color-scheme: dark; }
 body {
   font-family: var(--font-body);
@@ -101,15 +101,14 @@ body {
 
 .hero-portrait {
   justify-self: center;
-  width: min(100%, 32rem);
+  width: min(100%, 28rem);
 }
 
-.hero-portrait-image { aspect-ratio: 1; }
-
-@media (min-width: 48rem) {
-  .hero-layout { padding-bottom: 0; }
-  .hero-layout [data-reveal="hero-copy"] { padding-bottom: 5rem; }
-  .hero-portrait { align-self: end; }
+.hero-portrait-image {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color-brand-green) 12%, var(--color-bg-section-alt));
 }
 
 .featured-project {
@@ -183,7 +182,6 @@ body {
 [data-contact-fab].is-obscured {
   opacity: 0;
   pointer-events: none;
-  transform: translateY(0.5rem);
 }
 
 /* Theme toggle visual */
