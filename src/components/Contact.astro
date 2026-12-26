@@ -7,7 +7,7 @@ const t = useTranslations(lang);
 ---
 
 <section class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-20 py-20 max-xl:px-12 max-lg:py-16 max-md:gap-8 max-md:px-6 max-md:py-12 lg:grid-cols-2 lg:gap-12 xl:gap-20" id="contact">
-  <div data-content-motion>
+  <div data-reveal>
     <h2 class="section-heading mb-12 font-display text-4xl font-semibold text-text-primary max-md:text-3xl max-md:mb-8">{t('section.contact')}</h2>
     <p class="mb-8 max-w-[65ch] text-text-secondary leading-relaxed">{t('contact.text')}</p>
     <ul class="mb-8 flex flex-col gap-4">
@@ -29,7 +29,7 @@ const t = useTranslations(lang);
       <a href={cvData.personal.lattes} target="_blank" rel="noopener noreferrer" class="flex h-11 w-11 items-center justify-center rounded-xl border border-border-line bg-bg-card font-display text-lg font-bold text-text-secondary transition-colors hover:border-brand-green hover:text-brand-green" aria-label="Currículo Lattes">L</a>
     </div>
   </div>
-  <form data-content-motion class="flex flex-col gap-4" id="contact-form">
+  <form data-reveal class="flex flex-col gap-4" id="contact-form">
     <label for="cf-name" class="sr-only">{t('contact.name')}</label>
     <input type="text" name="name" id="cf-name" placeholder={t('contact.name')} required class="w-full rounded-xl border border-border-line bg-bg-input px-4 py-3.5 text-text-primary placeholder:text-text-placeholder focus:border-brand-green transition-colors">
     <label for="cf-message" class="sr-only">{t('contact.message')}</label>

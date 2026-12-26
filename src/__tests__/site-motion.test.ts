@@ -14,27 +14,30 @@ describe('site motion', () => {
     expect(css).toMatch(/prefers-reduced-motion:\s*no-preference/);
   });
 
-  it('animates section headings once without hiding their content', () => {
+  it('keeps section motion grouped instead of adding a separate heading animation', () => {
     const layout = source('src/layouts/BaseLayout.astro');
     const css = source('src/styles/global.css');
-    expect(layout).toContain("querySelectorAll('.section-heading')");
-    expect(layout).toContain("classList.add('section-entered')");
-    expect(css).toMatch(/@keyframes section-heading-in/);
-    expect(css).toMatch(/\.section-heading\.section-entered\s*\{[^}]*animation:/);
-    expect(css).toMatch(/prefers-reduced-motion:\s*no-preference/);
+    expect(layout).not.toContain("querySelectorAll('.section-heading')");
+    expect(css).not.toMatch(/@keyframes section-heading-in/);
+    expect(css).toMatch(/prefers-reduced-motion:\s*reduce/);
   });
 
-  it('animates content groups as they enter without hiding them first', () => {
-    for (const section of ['About', 'Experience', 'Projects', 'Services', 'Contact']) {
-      expect(source(`src/components/${section}.astro`)).toContain('data-content-motion');
+  it('reveals full section groups with the established fade and upward motion', () => {
+    for (const section of ['About', 'Experience', 'Projects', 'Services']) {
+      expect(source(`src/components/${section}.astro`)).toContain('data-reveal');
+      expect(source(`src/components/${section}.astro`)).not.toContain('data-content-motion');
     }
+    expect(source('src/components/Contact.astro').match(/data-reveal/g)?.length).toBeGreaterThanOrEqual(2);
     const layout = source('src/layouts/BaseLayout.astro');
     const css = source('src/styles/global.css');
-    expect(layout).toContain("querySelectorAll('[data-content-motion]')");
-    expect(layout).toContain("classList.add('content-entered')");
-    expect(css).toMatch(/\[data-content-motion\]\.content-entered[^\{]*\{[^}]*animation:/);
-    expect(css).toMatch(/@keyframes content-enter/);
-    expect(css).not.toMatch(/\[data-content-motion\][^\{]*\{[^}]*opacity:\s*0(?:\s*;|\s*\})/);
+    expect(layout).toContain("querySelectorAll('[data-reveal]')");
+    expect(layout).toContain("classList.add('is-visible')");
+    expect(layout).toMatch(/threshold:\s*0\.12/);
+    expect(layout).toContain("rootMargin: '0px 0px -40px 0px'");
+    expect(css).toMatch(/\.motion-ready\s+\[data-reveal\]\s*\{[^}]*opacity:\s*0/);
+    expect(css).toMatch(/\.motion-ready\s+\[data-reveal\]\s*\{[^}]*translateY\(0\.75rem\)/);
+    expect(css).toMatch(/opacity\s+500ms/);
+    expect(css).toMatch(/transform\s+500ms/);
   });
 
   it('avoids decorative scaling and shadows on non-interactive surfaces', () => {
