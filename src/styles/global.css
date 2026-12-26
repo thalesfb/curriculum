@@ -110,8 +110,7 @@ body {
 
 @media (min-width: 48rem) {
   .hero-layout { padding-bottom: 0; }
-  .hero-layout [data-reveal="hero-copy"] { padding-bottom: 5rem; }
-  .hero-portrait { align-self: end; }
+  .hero-portrait { align-self: center; }
 }
 
 .featured-project {
