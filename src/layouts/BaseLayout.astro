@@ -114,40 +114,10 @@ const isProd = import.meta.env.PROD;
             entry.target.classList.add('is-visible');
             activeObserver.unobserve(entry.target);
           });
-        }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
         targets.forEach((target) => revealObserver.observe(target));
         document.documentElement.classList.add('motion-ready');
-      }
-
-      const headings = document.querySelectorAll('.section-heading');
-      if (supportsObserver && supportsMotion && headings.length) {
-        const headingObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const section = entry.target.closest('section');
-            // Anchor navigation should land immediately on a stable heading.
-            if (!section || !section.id || window.location.hash !== '#' + section.id) {
-              entry.target.classList.add('section-entered');
-            }
-            observer.unobserve(entry.target);
-          });
-        }, { threshold: 0.2 });
-        headings.forEach((heading) => headingObserver.observe(heading));
-      }
-
-      const contentGroups = document.querySelectorAll('[data-content-motion]');
-      if (supportsObserver && supportsMotion && contentGroups.length) {
-        const contentObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            if (!entry.target.matches(':focus-within')) {
-              entry.target.classList.add('content-entered');
-            }
-            observer.unobserve(entry.target);
-          });
-        }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-        contentGroups.forEach((group) => contentObserver.observe(group));
       }
 
       const contactFab = document.querySelector('[data-contact-fab]');
