@@ -345,19 +345,36 @@ describe('cv.json schema validation', () => {
     expect(JSON.stringify(cvData)).not.toContain('cursor-agents');
   });
 
-  it('keeps the IFC capstone project title and translations', () => {
-    const project = cvData.projects.find(entry => entry.name === 'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente');
+  it('keeps the official IFC capstone title from the ccw manuscript', () => {
+    const project = cvData.projects.find(entry => entry.name === 'Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente');
     expect(project?.repo).toBe('github.com/thalesfb/ccw');
     expect(project?.nameByLanguage).toEqual({
-      pt: 'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente',
-      en: 'Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation',
-      es: 'Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente',
+      pt: 'Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente',
+      en: 'Computational Techniques in Mathematics Education: Systematic Review and Specification of a Prototype to Support Teacher Interpretation',
+      es: 'Técnicas computacionales en la enseñanza de matemáticas: revisión sistemática y especificación de un prototipo de apoyo a la interpretación docente',
     });
     expect(project?.supervision).toEqual({
       pt: 'Orientador: Rafael Zanin; coorientador: Manassés Ribeiro.',
       en: 'Advisor: Rafael Zanin; co-advisor: Manassés Ribeiro.',
       es: 'Tutor: Rafael Zanin; cotutor: Manassés Ribeiro.',
     });
+  });
+
+  it('lists the documented TCC methods and research stack as project tags', () => {
+    const project = cvData.projects.find(entry => entry.repo === 'github.com/thalesfb/ccw');
+    expect(project?.technologies).toEqual([
+      'Machine Learning',
+      'Learning Analytics',
+      'PRISMA 2020',
+      'MMAT 2018',
+      'XAI',
+      'BNCC (referência)',
+      'Python',
+      'Pandas',
+      'Requests',
+      'scikit-learn',
+      'SQLite',
+    ]);
   });
 
   it('includes both Lattes research projects with localized metadata and sourced activities', () => {
