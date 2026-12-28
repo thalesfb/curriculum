@@ -542,7 +542,17 @@
         "data-engineer"
       ],
       "technologies": [
-        "PRISMA 2020"
+        "Machine Learning",
+        "Learning Analytics",
+        "PRISMA 2020",
+        "MMAT 2018",
+        "XAI",
+        "BNCC (referência)",
+        "Python",
+        "Pandas",
+        "Requests",
+        "scikit-learn",
+        "SQLite"
       ],
       "description": {
         "pt": "Revisão sistemática de técnicas computacionais para ensino personalizado de matemática e especificação de um protótipo de apoio à interpretação docente.",

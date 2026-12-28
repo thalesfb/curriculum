@@ -360,6 +360,23 @@ describe('cv.json schema validation', () => {
     });
   });
 
+  it('lists the documented TCC methods and research stack as project tags', () => {
+    const project = cvData.projects.find(entry => entry.repo === 'github.com/thalesfb/ccw');
+    expect(project?.technologies).toEqual([
+      'Machine Learning',
+      'Learning Analytics',
+      'PRISMA 2020',
+      'MMAT 2018',
+      'XAI',
+      'BNCC (referência)',
+      'Python',
+      'Pandas',
+      'Requests',
+      'scikit-learn',
+      'SQLite',
+    ]);
+  });
+
   it('includes both Lattes research projects with localized metadata and sourced activities', () => {
     const infrastructure = cvData.projects.find(project => project.name === 'Infraestrutura de comunicação industrial: implantação e integração de redes e protocolos para automação de processos');
     const platform = cvData.projects.find(project => project.name === 'Plataforma de Decisão Compartilhada Humano-Máquina para Processos Industriais');

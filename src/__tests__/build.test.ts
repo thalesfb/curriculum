@@ -75,6 +75,21 @@ describe('build output validation', () => {
         en: 'Computational Techniques in Mathematics Education: Systematic Review and Specification of a Prototype to Support Teacher Interpretation',
         es: 'Técnicas computacionales en la enseñanza de matemáticas: revisión sistemática y especificación de un prototipo de apoyo a la interpretación docente',
       } as const)[lang as 'pt' | 'en' | 'es']);
+      for (const tag of [
+        'Machine Learning',
+        'Learning Analytics',
+        'PRISMA 2020',
+        'MMAT 2018',
+        'XAI',
+        'BNCC (referência)',
+        'Python',
+        'Pandas',
+        'Requests',
+        'scikit-learn',
+        'SQLite',
+      ]) {
+        expect(html).toContain(tag);
+      }
       for (const project of cvData.projects.filter(entry => [
         'Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente',
         'Infraestrutura de comunicação industrial: implantação e integração de redes e protocolos para automação de processos',
