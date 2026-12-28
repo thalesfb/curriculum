@@ -536,7 +536,7 @@
       }
     },
     {
-      "name": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
+      "name": "Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente",
       "repo": "github.com/thalesfb/ccw",
       "roles": [
         "data-engineer"
@@ -550,9 +550,9 @@
         "es": "Revisión sistemática de técnicas computacionales para la enseñanza personalizada de matemáticas y especificación de un prototipo de apoyo a la interpretación docente."
       },
       "nameByLanguage": {
-        "pt": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
-        "en": "Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation",
-        "es": "Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente"
+        "pt": "Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente",
+        "en": "Computational Techniques in Mathematics Education: Systematic Review and Specification of a Prototype to Support Teacher Interpretation",
+        "es": "Técnicas computacionales en la enseñanza de matemáticas: revisión sistemática y especificación de un prototipo de apoyo a la interpretación docente"
       },
       "supervision": {
         "pt": "Orientador: Rafael Zanin; coorientador: Manassés Ribeiro.",

@@ -70,8 +70,13 @@ describe('build output validation', () => {
       expect(html).toContain('AWS Academy Graduate – Cloud Foundations');
       expect(html).not.toContain('cv:role-change');
       expect(html).not.toContain('id="role-selector"');
+      expect(html).toContain(({
+        pt: 'Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente',
+        en: 'Computational Techniques in Mathematics Education: Systematic Review and Specification of a Prototype to Support Teacher Interpretation',
+        es: 'Técnicas computacionales en la enseñanza de matemáticas: revisión sistemática y especificación de un prototipo de apoyo a la interpretación docente',
+      } as const)[lang as 'pt' | 'en' | 'es']);
       for (const project of cvData.projects.filter(entry => [
-        'Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente',
+        'Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente',
         'Infraestrutura de comunicação industrial: implantação e integração de redes e protocolos para automação de processos',
         'Plataforma de Decisão Compartilhada Humano-Máquina para Processos Industriais',
       ].includes(entry.name))) {

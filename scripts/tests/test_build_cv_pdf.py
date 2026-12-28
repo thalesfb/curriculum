@@ -158,11 +158,11 @@ def visual_rows(lines, baseline_tolerance=0.5):
 
 @unittest.skipUnless(not MISSING_TOOLS, PDF_TEST_SKIP)
 class GeneratedPdfTests(unittest.TestCase):
-    def test_defended_capstone_title_and_description_are_published(self):
+    def test_official_capstone_title_is_published(self):
         titles = {
-            "pt": "Ensino Personalizado de Matemática: revisão sistemática de técnicas computacionais e especificação de um protótipo de apoio à interpretação docente",
-            "en": "Personalized Mathematics Teaching: systematic review of computational techniques and specification of a prototype to support teachers’ interpretation",
-            "es": "Enseñanza Personalizada de Matemáticas: revisión sistemática de técnicas computacionales y especificación de un prototipo de apoyo a la interpretación docente",
+            "pt": "Técnicas computacionais no ensino de matemática: revisão sistemática e especificação de um protótipo de apoio à interpretação docente",
+            "en": "Computational Techniques in Mathematics Education: Systematic Review and Specification of a Prototype to Support Teacher Interpretation",
+            "es": "Técnicas computacionales en la enseñanza de matemáticas: revisión sistemática y especificación de un prototipo de apoyo a la interpretación docente",
         }
         for language, filename in OUTPUTS.items():
             with self.subTest(language=language):
