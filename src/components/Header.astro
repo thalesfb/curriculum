@@ -1,5 +1,5 @@
 ---
-import { languages } from '../i18n/ui';
+import { languages, languageNames } from '../i18n/ui';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -36,7 +36,7 @@ const translatePath = useTranslatedPath(lang);
         <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
         <select class="min-h-10 cursor-pointer bg-transparent text-text-secondary" id="lang-selector" aria-label={t('header.languageSelect')}>
           {Object.entries(languages).map(([code, label]) => (
-            <option class="bg-bg-card text-text-primary" value={code} selected={code === lang}>{code.toUpperCase()}</option>
+            <option class="bg-bg-card text-text-primary" value={code} lang={code === 'pt' ? 'pt-BR' : code} selected={code === lang}>{languageNames[lang][code as keyof typeof languageNames.pt]}</option>
           ))}
         </select>
       </div>
@@ -58,7 +58,7 @@ const translatePath = useTranslatedPath(lang);
           <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
           <select class="min-h-10 cursor-pointer bg-transparent text-text-secondary text-xs" id="lang-selector-mobile" aria-label={t('header.languageSelect')}>
             {Object.entries(languages).map(([code, label]) => (
-              <option class="bg-bg-card text-text-primary" value={code} selected={code === lang}>{code.toUpperCase()}</option>
+              <option class="bg-bg-card text-text-primary" value={code} lang={code === 'pt' ? 'pt-BR' : code} selected={code === lang}>{languageNames[lang][code as keyof typeof languageNames.pt]}</option>
             ))}
           </select>
         </div>

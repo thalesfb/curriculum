@@ -4,6 +4,13 @@ export const languages = {
   es: 'Español',
 } as const;
 
+// Nome de cada idioma no idioma da página: "Inglês" em português, "English" em inglês.
+export const languageNames = {
+  pt: { pt: 'Português', en: 'Inglês', es: 'Espanhol' },
+  en: { pt: 'Portuguese', en: 'English', es: 'Spanish' },
+  es: { pt: 'Portugués', en: 'Inglés', es: 'Español' },
+} as const;
+
 export const defaultLang = 'pt';
 export const showDefaultLang = true;
 
