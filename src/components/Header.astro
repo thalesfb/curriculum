@@ -5,6 +5,7 @@ import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/util
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lang][lang]})`;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-100 border-b border-border-line bg-bg-card/90 backdrop-blur-sm">
@@ -32,14 +33,27 @@ const translatePath = useTranslatedPath(lang);
         </span>
       </button>
 
-      <div class="flex shrink-0 items-center gap-1.5 text-xs xl:text-sm font-medium text-text-secondary">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
-        <select class="min-h-10 cursor-pointer bg-transparent text-text-secondary" id="lang-selector" aria-label={t('header.languageSelect')}>
-          {Object.entries(languages).map(([code, label]) => (
-            <option class="bg-bg-card text-text-primary" value={code} lang={code === 'pt' ? 'pt-BR' : code} selected={code === lang}>{languageNames[lang][code as keyof typeof languageNames.pt]}</option>
-          ))}
-        </select>
-      </div>
+      <details id="language-picker-desktop" data-language-picker class="group relative">
+        <summary aria-label={languageTriggerLabel} aria-controls="language-options-desktop" class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="sr-only">{languageTriggerLabel}</span>
+        </summary>
+        <div id="language-options-desktop" class="absolute right-0 top-full z-200 mt-2 w-48 rounded-xl border border-border-line bg-bg-card p-2 shadow-lg">
+          <nav aria-label={t('header.languageSelect')}>
+            <ul class="flex flex-col gap-1">
+              {Object.keys(languages).map((code) => (
+                <li>
+                  <a href={translatePath('/', code)} data-language-option={code} lang={code === 'pt' ? 'pt-BR' : code} aria-label={`${code.toUpperCase()} ${languageNames[lang][code as keyof typeof languageNames.pt]}`} aria-current={code === lang ? 'page' : undefined} class:list={['flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring', { 'text-text-primary': code === lang }]}>
+                    <span class:list={['inline-flex h-6 min-w-7 items-center justify-center rounded border px-1.5 font-mono text-[10px]', { 'border-brand-green text-brand-green': code === lang, 'border-border-line text-text-secondary': code !== lang }]}>{code.toUpperCase()}</span>
+                    <span class="flex-1">{languageNames[lang][code as keyof typeof languageNames.pt]}</span>
+                    {code === lang && <span aria-hidden="true" class="text-brand-green">✓</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </details>
 
       <a href="#contact" class="rounded-full bg-brand-green px-4 xl:px-6 py-2 xl:py-2.5 text-xs xl:text-sm font-bold uppercase tracking-wider text-text-on-brand whitespace-nowrap hover:opacity-90 transition-opacity">
         {t('cta.hire')}
@@ -54,14 +68,27 @@ const translatePath = useTranslatedPath(lang);
             <span class="theme-knob absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform"></span>
           </span>
         </button>
-        <div class="flex min-h-10 items-center gap-1 text-xs font-medium text-text-secondary">
-          <svg class="max-[360px]:hidden" aria-hidden="true" width="14" height="14" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
-          <select class="min-h-10 cursor-pointer bg-transparent text-text-secondary text-xs max-[360px]:text-[11px]" id="lang-selector-mobile" aria-label={t('header.languageSelect')}>
-            {Object.entries(languages).map(([code, label]) => (
-              <option class="bg-bg-card text-text-primary" value={code} lang={code === 'pt' ? 'pt-BR' : code} selected={code === lang}>{languageNames[lang][code as keyof typeof languageNames.pt]}</option>
-            ))}
-          </select>
-        </div>
+        <details id="language-picker-mobile" data-language-picker class="group relative">
+          <summary aria-label={languageTriggerLabel} aria-controls="language-options-mobile" class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring max-[360px]:w-10 [&::-webkit-details-marker]:hidden">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" stroke="currentColor" stroke-width="1.5"/><line x1="1.5" y1="9" x2="16.5" y2="9" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="sr-only">{languageTriggerLabel}</span>
+          </summary>
+          <div id="language-options-mobile" class="absolute right-0 top-full z-200 mt-2 w-48 rounded-xl border border-border-line bg-bg-card p-2 shadow-lg">
+            <nav aria-label={t('header.languageSelect')}>
+              <ul class="flex flex-col gap-1">
+                {Object.keys(languages).map((code) => (
+                  <li>
+                    <a href={translatePath('/', code)} data-language-option={code} lang={code === 'pt' ? 'pt-BR' : code} aria-label={`${code.toUpperCase()} ${languageNames[lang][code as keyof typeof languageNames.pt]}`} aria-current={code === lang ? 'page' : undefined} class:list={['flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring', { 'text-text-primary': code === lang }]}>
+                      <span class:list={['inline-flex h-6 min-w-7 items-center justify-center rounded border px-1.5 font-mono text-[10px]', { 'border-brand-green text-brand-green': code === lang, 'border-border-line text-text-secondary': code !== lang }]}>{code.toUpperCase()}</span>
+                      <span class="flex-1">{languageNames[lang][code as keyof typeof languageNames.pt]}</span>
+                      {code === lang && <span aria-hidden="true" class="text-brand-green">✓</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </details>
       </div>
       <button class="flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5" id="hamburger" aria-label={t('header.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
         <span class="block h-0.5 w-5 rounded bg-text-secondary"></span>
@@ -109,12 +136,32 @@ const translatePath = useTranslatedPath(lang);
     });
   });
 
-  // Language selector (desktop + mobile) — preserves anchor (#hash)
-  document.querySelectorAll('#lang-selector, #lang-selector-mobile').forEach(select => {
-    select.addEventListener('change', (e) => {
-      const targetLang = (e.target as HTMLSelectElement).value;
-      const hash = window.location.hash || '';
-      window.location.href = `/${targetLang}/${hash}`;
+  // Language picker links preserve the current section anchor.
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-option]').forEach(option => {
+    option.addEventListener('click', event => {
+      const targetLang = option.dataset.languageOption;
+      if (!targetLang || !window.location.hash) return;
+
+      event.preventDefault();
+      window.location.href = `/${targetLang}/${window.location.hash}`;
+    });
+  });
+
+  const languagePickers = document.querySelectorAll<HTMLDetailsElement>('[data-language-picker]');
+  document.addEventListener('pointerdown', event => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    languagePickers.forEach(picker => {
+      if (picker.open && !picker.contains(target)) picker.open = false;
+    });
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    languagePickers.forEach(picker => {
+      if (!picker.open) return;
+      picker.open = false;
+      picker.querySelector('summary')?.focus();
     });
   });
 
