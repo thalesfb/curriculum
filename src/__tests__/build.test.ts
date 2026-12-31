@@ -47,7 +47,7 @@ describe('build output validation', () => {
 
   it.skipIf(!hasBuild)('pages contain hreflang tags', () => {
     const html = readFileSync(resolve(distDir, 'pt/index.html'), 'utf-8');
-    expect(html).toContain('hreflang="pt"');
+    expect(html).toContain('hreflang="pt-BR"');
     expect(html).toContain('hreflang="en"');
     expect(html).toContain('hreflang="es"');
   });
