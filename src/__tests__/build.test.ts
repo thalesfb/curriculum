@@ -112,7 +112,7 @@ describe('build output validation', () => {
   it.skipIf(!hasBuild)('renders the complete employment history and Elipse course in every locale', () => {
     for (const lang of ['pt', 'en', 'es'] as const) {
       const html = decodeHtml(readFileSync(resolve(distDir, lang, 'index.html'), 'utf-8'));
-      for (const company of ['CMAQ', 'Infopasa (TBC Network EIRELI)']) {
+      for (const company of ['CPEL', 'CMAQ', 'Infopasa (TBC Network EIRELI)']) {
         const experience = cvData.experience.find(entry => entry.company === company)!;
         expect(html).toContain(company);
         for (const bullet of experience.bullets) expect(html).toContain(bullet[lang]);

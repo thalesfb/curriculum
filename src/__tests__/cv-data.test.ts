@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import cvData from '../../data/cv.json';
 import { ui } from '../i18n/ui';
 
-const LANGUAGES = ['pt', 'en', 'es'];
+const LANGUAGES = ['pt', 'en', 'es'] as const;
 const ROLES = ['data-engineer', 'backend', 'devops', 'management', 'frontend'];
 
 describe('cv.json schema validation', () => {
@@ -60,7 +60,7 @@ describe('cv.json schema validation', () => {
     for (const text of Object.values(summary)) {
       expect(text).toContain('Python');
       expect(text).toContain('Power BI');
-      expect(text).not.toMatch(/67%|70%/);
+      expect(text).not.toMatch(/67%|70%|34%/);
     }
   });
 
@@ -281,13 +281,53 @@ describe('cv.json schema validation', () => {
     }
   });
 
-  it('keeps CPEL results scoped to the production system', () => {
-    const cpel = cvData.experience.find(entry => entry.company === 'CPEL');
-    for (const lang of LANGUAGES) {
-      const text = cpel?.bullets.map(bullet => bullet[lang]).join(' ');
-      for (const term of ['67%', '70%', '2023', 'Genesis', 'PostgreSQL', 'Power Query', 'DAX', 'Docker']) {
-        expect(text).toContain(term);
-      }
+  it.each(LANGUAGES)('distinguishes average cost, consumption extremes and transfers in %s', lang => {
+    const entries = cvData.experience.find(entry => entry.company === 'CPEL')!.bullets;
+    const bullets = entries.map(bullet => bullet[lang].toLowerCase());
+    const terms = {
+      pt: {
+        cost: ['médio', 'por tonelada', 'preços constantes', 'semestre'],
+        range: ['diferença', 'consumo', 'pior', 'melhor', 'gramatura'],
+        treatment: ['efluentes', 'dois produtos', 'maior parte', 'outra etapa'],
+      },
+      en: {
+        cost: ['average', 'per tonne', 'constant prices', 'first half'],
+        range: ['difference', 'consumption', 'worst', 'best', 'basis weight'],
+        treatment: ['wastewater', 'two products', 'most', 'another stage'],
+      },
+      es: {
+        cost: ['medio', 'por tonelada', 'precios constantes', 'semestre'],
+        range: ['diferencia', 'consumo', 'peor', 'mejor', 'gramaje'],
+        treatment: ['efluentes', 'dos productos', 'mayor parte', 'otra etapa'],
+      },
+    }[lang];
+    const metrics = {
+      '34%': [...terms.cost, '2023', '2024'],
+      '67%': [...terms.range, 'kg/t', '2023'],
+      '70%': [...terms.treatment, '2023', '2024'],
+    };
+    for (const [percentage, expected] of Object.entries(metrics)) {
+      const matches = bullets.filter(text => text.includes(percentage));
+      expect(matches).toHaveLength(1);
+      for (const term of expected) expect(matches[0]).toContain(term);
+      expect(matches[0]).not.toContain('erp');
+    }
+  });
+
+  it.each(LANGUAGES)('keeps energy, production and ERP development separate in %s', lang => {
+    const bullets = cvData.experience.find(entry => entry.company === 'CPEL')!.bullets.map(b => b[lang]);
+    const energy = bullets.find(text => text.includes('59'));
+    for (const term of ['Excel', 'Power Query', 'PDF']) expect(energy).toContain(term);
+    expect(energy).not.toContain('Power BI');
+    const production = bullets.find(text => text.includes('Power BI'));
+    expect(production).toContain('75');
+    expect(production).toMatch(/2[.,]283/);
+    const software = bullets.filter(text => text.includes('ERP'));
+    expect(software).toHaveLength(1);
+    expect(software[0]).toMatch(/desenvolvi|developed|desarrollé/i);
+    expect(software[0]).not.toMatch(/%|implant|deploy|fábrica|factory|produção|production|producción/i);
+    for (const term of ['VBA', 'API', 'Django', 'React', 'PostgreSQL']) {
+      expect(bullets.join(' ')).toContain(term);
     }
   });
 
