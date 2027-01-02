@@ -1712,5 +1712,179 @@
         "es": "Implementación de prácticas de automatización con Docker/Podman y configuración de servidores web (NGINX) como proxy inverso y API Gateway. Entrega de pipelines de CI/CD y configuración de observabilidad para reducir riesgos técnicos y acelerar la entrega. Aplicación de automatización industrial y optimización de procesos."
       }
     }
+  ],
+  "caseStudies": [
+    {
+      "slug": "energy",
+      "topic": {
+        "pt": "Engenharia de dados",
+        "en": "Data engineering",
+        "es": "Ingeniería de datos"
+      },
+      "title": {
+        "pt": "Da leitura do medidor ao balanço de energia",
+        "en": "From meter readings to an energy balance",
+        "es": "De la lectura del medidor al balance de energía"
+      },
+      "summary": {
+        "pt": "Como reuni mais de 41 mil leituras, faturas e vendas para comparar o valor de consumir ou vender a energia gerada.",
+        "en": "How I combined over 41,000 meter readings with bills and sales to compare the value of using or selling the power generated.",
+        "es": "Cómo combiné más de 41.000 lecturas con facturas y ventas para comparar el valor de consumir o vender la energía generada."
+      },
+      "intro": {
+        "pt": "A fábrica consumia parte da energia gerada pela própria usina e vendia o restante. Para comparar o valor de consumir essa energia com o de vendê-la, eu precisava reunir as leituras do medidor, as faturas da distribuidora e as vendas de cada mês.",
+        "en": "The mill used some of the electricity from its own power plant and sold the rest. To compare the value of using that electricity with the value of selling it, I needed to bring together meter readings, utility bills and monthly sales.",
+        "es": "La fábrica consumía parte de la energía que generaba su central y vendía el resto. Para comparar el valor de consumir esa energía con el de venderla, necesitaba reunir las lecturas del medidor, las facturas de la distribuidora y las ventas de cada mes."
+      },
+      "sections": [
+        {
+          "heading": {
+            "pt": "O que faltava",
+            "en": "What was missing",
+            "es": "Qué faltaba"
+          },
+          "text": {
+            "pt": "O histórico era montado colando blocos mensais lado a lado. Os 59 relatórios traziam mais de 41 mil leituras, mas o medidor mostrava o total acumulado. Para saber quanto a usina gerava em uma hora, eu precisava calcular a diferença entre duas leituras.",
+            "en": "Monthly blocks of data were pasted side by side by hand. The 59 reports contained over 41,000 readings, but the meter showed a running total. To calculate generation for each hour, I had to take the difference between consecutive readings.",
+            "es": "El historial se armaba pegando manualmente los bloques mensuales uno al lado del otro. Los 59 informes contenían más de 41.000 lecturas, pero el medidor mostraba el total acumulado. Para calcular la generación de cada hora, necesitaba obtener la diferencia entre dos lecturas consecutivas."
+          }
+        },
+        {
+          "heading": {
+            "pt": "Como defini os dados necessários",
+            "en": "Choosing the level of detail",
+            "es": "Cómo definí el nivel de detalle"
+          },
+          "text": {
+            "pt": "Como eu também era responsável pela engenharia dos dados, defini o nível de detalhe de cada fonte. As faturas e as vendas entraram no balanço mensal. Para separar a geração na ponta e fora dela, cruzei as leituras com um calendário hora a hora e consultei os feriados por uma API pública.",
+            "en": "I also handled the data engineering, so I chose the level of detail for each source. Bills and sales went into the monthly balance. To separate peak and off-peak generation, I matched the readings to an hourly calendar and retrieved public holidays through an API.",
+            "es": "Como también me encargaba de la ingeniería de datos, definí el nivel de detalle de cada fuente. Las facturas y las ventas entraron en el balance mensual. Para separar la generación en horas punta y fuera de ellas, crucé las lecturas con un calendario por horas y consulté los días festivos mediante una API pública."
+          }
+        },
+        {
+          "heading": {
+            "pt": "O que fazer quando faltava uma leitura",
+            "en": "What a missing reading means",
+            "es": "Qué hacer cuando falta una lectura"
+          },
+          "text": {
+            "pt": "Em 3,3% das horas previstas, não havia registro. Repeti a última leitura válida. Isso preserva o total do intervalo, mas concentra a geração na hora da leitura seguinte. Um pico depois de uma lacuna exige conferência.",
+            "en": "Readings were missing for 3.3% of the expected hours. I carried the last valid reading forward. That preserves the total for the interval but assigns all the generation to the next hour with a reading. A spike after a gap needs checking.",
+            "es": "Faltaban lecturas en el 3,3% de las horas previstas. Repetí la última lectura válida. Esto conserva el total del intervalo, pero concentra la generación en la hora de la siguiente lectura. Un pico después de un intervalo sin datos requiere verificación."
+          },
+          "highlight": true
+        },
+        {
+          "heading": {
+            "pt": "Como automatizei a consolidação",
+            "en": "Automating the workflow",
+            "es": "Cómo automaticé la consolidación"
+          },
+          "text": {
+            "pt": "Com o Power Query no Excel, automatizei a leitura da pasta de relatórios e removi os cabeçalhos repetidos. Ajustei o cálculo na virada do mês e tratei os recuos do medidor para evitar geração negativa. Criei uma função que localizava os valores em dois formatos de fatura em PDF.",
+            "en": "I used Power Query in Excel to read the whole folder of reports and remove repeated headers. I adjusted the calculation at month boundaries and handled drops in the meter reading to avoid negative generation. I wrote a function to locate the amounts in two different PDF bill layouts.",
+            "es": "Con Power Query en Excel, automaticé la lectura de la carpeta de informes y eliminé los encabezados repetidos. Ajusté el cálculo en los cambios de mes y traté los retrocesos del medidor para evitar valores de generación negativos. Creé una función para localizar los importes en dos formatos de factura en PDF."
+          }
+        },
+        {
+          "heading": {
+            "pt": "O que entreguei",
+            "en": "What the dashboard showed",
+            "es": "Qué entregué"
+          },
+          "text": {
+            "pt": "O painel no Excel passou a mostrar a geração, o consumo próprio, as compras e as vendas. Com ele, ficou possível comparar mês a mês o valor das vendas com a estimativa de quanto a fábrica deixou de gastar ao usar a energia que gerou. Quando o medidor zera, a leitura seguinte pode gerar um pico falso. Por isso, os valores precisam ser conferidos com o contador mensal.",
+            "en": "The Excel dashboard showed generation, internal consumption, purchases and sales. It let us compare monthly sales revenue with the estimated cost avoided by using the electricity on site. A meter reading of zero can create a false spike when readings resume, so the figures need to be checked against the monthly meter total.",
+            "es": "El panel de Excel mostraba la generación, el consumo propio, las compras y las ventas. Permitía comparar, mes a mes, el valor de las ventas con el costo estimado que la fábrica evitaba al consumir su propia energía. Cuando el medidor marca cero, la lectura siguiente puede generar un pico falso. Por eso hay que contrastar los valores con el total del contador mensual."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chemical-dosing",
+      "topic": {
+        "pt": "Produção e qualidade",
+        "en": "Production and quality",
+        "es": "Producción y calidad"
+      },
+      "title": {
+        "pt": "Da dosagem ao custo por tonelada de papel",
+        "en": "From pump settings to cost per tonne of paper",
+        "es": "De la dosificación al costo por tonelada de papel"
+      },
+      "summary": {
+        "pt": "Como usei mais de 1.500 medições e os testes físicos do papel para comparar dosagens e custos de produtos químicos.",
+        "en": "How I used over 1,500 measurements and physical paper tests to compare chemical doses and costs.",
+        "es": "Cómo usé más de 1.500 mediciones y los ensayos físicos del papel para comparar las dosis y los costos de los productos químicos."
+      },
+      "intro": {
+        "pt": "Na máquina de papel, os operadores ajustavam as bombas em mililitros por minuto. Com a mesma regulagem, o consumo por tonelada podia mudar conforme a velocidade da máquina e a gramatura do papel.",
+        "en": "Operators set the pumps on the paper machine in millilitres per minute. Even with the same setting, consumption per tonne could change with machine speed and the weight of the paper per square metre.",
+        "es": "Los operadores regulaban las bombas de la máquina de papel en mililitros por minuto. Con el mismo ajuste, el consumo por tonelada podía variar según la velocidad de la máquina y el gramaje del papel."
+      },
+      "sections": [
+        {
+          "heading": {
+            "pt": "O indicador que criei",
+            "en": "A common measure",
+            "es": "El indicador que creé"
+          },
+          "text": {
+            "pt": "Criei um formulário em Excel e VBA que exigia a turma, o tipo de papel, a gramatura e a velocidade da máquina. Calculei a produção por hora e converti a vazão em quilos de produto por tonelada de papel. A base reuniu mais de 1.500 medições com data e hora.",
+            "en": "I built an Excel and VBA form that required the crew, paper type, basis weight and machine speed. I calculated hourly production and converted the flow rate to kilograms of chemical per tonne of paper. The dataset held over 1,500 readings with dates and times.",
+            "es": "Creé un formulario en Excel y VBA que exigía registrar el equipo de trabajo, el tipo de papel, el gramaje y la velocidad de la máquina. Calculé la producción por hora y convertí el caudal a kilos de producto por tonelada de papel. La base reunió más de 1.500 mediciones con fecha y hora."
+          }
+        },
+        {
+          "heading": {
+            "pt": "O que mudou na operação",
+            "en": "What changed on the machine",
+            "es": "Qué cambió en la operación"
+          },
+          "text": {
+            "pt": "Usei o Power Query para calcular o custo por tonelada e comparar produtos com a mesma função. Acompanhei o consumo junto aos testes de absorção de água e resistência à delaminação. Mostrei as faixas de referência na tela e escrevi instruções sobre ajustes graduais e frequência dos testes.",
+            "en": "I used Power Query to calculate cost per tonne and compare products that served the same purpose. I tracked consumption alongside water absorption and delamination resistance tests. I displayed reference ranges on screen and wrote instructions on gradual adjustments and how often to run tests.",
+            "es": "Usé Power Query para calcular el costo por tonelada y comparar productos con la misma función. Seguí el consumo junto con los ensayos de absorción de agua y resistencia a la delaminación. Mostré los intervalos de referencia en pantalla y redacté instrucciones sobre los ajustes graduales y la frecuencia de los ensayos."
+          }
+        },
+        {
+          "heading": {
+            "pt": "Custo médio por tonelada",
+            "en": "Average cost per tonne",
+            "es": "Costo medio por tonelada"
+          },
+          "text": {
+            "pt": "A preços constantes, o custo químico médio por tonelada caiu cerca de 34% do primeiro semestre de 2023 para o primeiro semestre de 2024. A média foi calculada a partir das medições. Produtos, dosagem, testes e práticas de operação mudaram no período. Os dados não permitem isolar o efeito de cada mudança.",
+            "en": "At constant prices, the average chemical cost per tonne fell by about 34% from the first half of 2023 to the first half of 2024. I calculated the average from the measurements. Products, dosing, tests and operating practices all changed during that time. The data cannot isolate the effect of each change.",
+            "es": "A precios constantes, el costo químico medio por tonelada bajó cerca del 34% del primer semestre de 2023 al primer semestre de 2024. El promedio se calculó a partir de las mediciones. En ese período cambiaron los productos, la dosificación, los ensayos y las prácticas de operación. Los datos no permiten aislar el efecto de cada cambio."
+          },
+          "highlight": true
+        },
+        {
+          "heading": {
+            "pt": "Quanto o consumo variava",
+            "en": "How much consumption varied",
+            "es": "Cuánto variaba el consumo"
+          },
+          "text": {
+            "pt": "Em 2023, para o mesmo tipo de papel, a diferença de consumo entre o pior e o melhor caso foi de cerca de 67%. Para essa comparação, ponderei as medições em kg/t pela produção de cada gramatura.",
+            "en": "For the same type of paper in 2023, the difference in consumption between the worst and best cases was about 67%. I weighted the measurements in kg/t by the production volume for each paper basis weight.",
+            "es": "En 2023, para el mismo tipo de papel, la diferencia de consumo entre el peor y el mejor caso fue de cerca del 67%. Para esta comparación, ponderé las mediciones en kg/t por la producción de cada gramaje."
+          }
+        },
+        {
+          "heading": {
+            "pt": "O que mudou no tratamento de efluentes",
+            "en": "What changed in wastewater treatment",
+            "es": "Qué cambió en el tratamiento de efluentes"
+          },
+          "text": {
+            "pt": "Implantei o registro do consumo de dois produtos no tratamento de efluentes. Comparei o período de dezembro de 2023 a fevereiro de 2024 com o de março a maio de 2024. O consumo registrado nessa etapa caiu cerca de 70%. A maior parte da queda veio da transferência de um produto para outra etapa. O consumo do outro, um polímero, caiu cerca de 39% no período em que houve troca do produto.",
+            "en": "I set up tracking for two products used in wastewater treatment. I compared December 2023 through February 2024 with March through May 2024. Recorded consumption at that stage fell by about 70%. Most of the drop came from moving one product to another stage. Consumption of the other product, a polymer, fell by about 39% during a period when the polymer itself was replaced.",
+            "es": "Implementé el registro del consumo de dos productos en el tratamiento de efluentes. Comparé el período de diciembre de 2023 a febrero de 2024 con el de marzo a mayo de 2024. El consumo registrado en esa etapa bajó cerca del 70%. La mayor parte de la caída se debió al traslado de un producto a otra etapa. El consumo del otro, un polímero, bajó cerca del 39% en el período en que se cambió el producto."
+          }
+        }
+      ]
+    }
   ]
 }

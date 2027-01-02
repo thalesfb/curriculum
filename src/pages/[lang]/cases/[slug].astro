@@ -1,0 +1,57 @@
+---
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { languages } from '../../../i18n/ui';
+import { getLangFromUrl, useTranslations } from '../../../i18n/utils';
+import cv from '../../../../data/cv.json';
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap(lang =>
+    cv.caseStudies.map(study => ({ params: { lang, slug: study.slug }, props: { study } }))
+  );
+}
+
+const { study } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const back = `/${lang}/#case-studies`;
+---
+
+<BaseLayout
+  title={`${study.title[lang]} — ${cv.personal.name}`}
+  description={study.summary[lang]}
+  lang={lang === 'pt' ? 'pt-BR' : lang}
+>
+  <Header />
+  <main id="main-content" class="mx-auto max-w-3xl px-6 py-16 md:py-20">
+    <a href={back} class="inline-flex items-center gap-2 text-sm font-medium text-text-primary underline-offset-4 hover:underline">
+      <span aria-hidden="true" class="text-xl text-brand-green">←</span>
+      {t('section.caseStudies')}
+    </a>
+    <article>
+      <header class="my-10 border-b border-border-line pb-8">
+        <p class="font-code text-xs uppercase tracking-wider text-text-secondary">{study.topic[lang]}</p>
+        <h1 class="my-5 font-display text-4xl font-semibold text-balance leading-tight text-text-primary md:text-5xl">
+          {study.title[lang]}
+        </h1>
+        <p class="text-lg leading-relaxed text-text-primary">{study.intro[lang]}</p>
+      </header>
+      <div class="space-y-9">
+        {study.sections.map(section => (
+          <section class:list={[{ 'border-l-4 border-brand-green bg-bg-card p-5 sm:p-7': section.highlight }]}>
+            <h2 class="mb-3 font-display text-2xl font-semibold text-balance text-text-primary">{section.heading[lang]}</h2>
+            <p class="leading-7 text-text-primary">{section.text[lang]}</p>
+          </section>
+        ))}
+      </div>
+    </article>
+    <div class="mt-12 border-t border-border-line pt-6">
+      <a href={back} class="inline-flex items-center gap-2 font-medium text-text-primary underline-offset-4 hover:underline">
+        <span aria-hidden="true" class="text-xl text-brand-green">←</span>
+        {t('cases.back')}
+      </a>
+    </div>
+  </main>
+  <Footer inlineContact />
+</BaseLayout>

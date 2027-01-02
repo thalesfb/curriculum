@@ -1,10 +1,13 @@
 ---
 import { languages, languageNames } from '../i18n/ui';
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+import { getLangFromUrl, getPagePath, useTranslations, useTranslatedPath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+const pagePath = getPagePath(Astro.url);
+const home = pagePath === '/' ? '' : translatePath('/');
+const sections = ['about', 'education', 'experience', 'projects', 'services', 'contact'] as const;
 const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lang][lang]})`;
 ---
 
@@ -17,12 +20,9 @@ const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lan
 
     <!-- Desktop/Tablet nav links (gap-4 on tablet, gap-8 on xl+) -->
     <div class="hidden lg:flex flex-1 justify-center items-center gap-4 xl:gap-8">
-      <a href="#about" class="text-sm xl:text-base text-text-primary hover:text-brand-green transition-colors whitespace-nowrap">{t('nav.about')}</a>
-      <a href="#education" class="text-sm xl:text-base text-text-primary hover:text-brand-green transition-colors whitespace-nowrap">{t('nav.education')}</a>
-      <a href="#experience" class="text-sm xl:text-base text-text-primary hover:text-brand-green transition-colors whitespace-nowrap">{t('nav.experience')}</a>
-      <a href="#projects" class="text-sm xl:text-base text-text-primary hover:text-brand-green transition-colors whitespace-nowrap">{t('nav.projects')}</a>
-      <a href="#services" class="text-sm xl:text-base text-text-primary hover:text-brand-green transition-colors whitespace-nowrap">{t('nav.services')}</a>
-      <a href="#contact" class="text-sm xl:text-base text-text-primary hover:text-brand-green transition-colors whitespace-nowrap">{t('nav.contact')}</a>
+      {sections.map(section => (
+        <a href={`${home}#${section}`} class="text-sm xl:text-base text-text-primary hover:text-brand-green transition-colors whitespace-nowrap">{t(`nav.${section}`)}</a>
+      ))}
     </div>
 
     <!-- Desktop/Tablet actions -->
@@ -43,7 +43,7 @@ const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lan
             <ul class="flex flex-col gap-1">
               {Object.keys(languages).map((code) => (
                 <li>
-                  <a href={translatePath('/', code)} data-language-option={code} lang={code === 'pt' ? 'pt-BR' : code} aria-label={`${code.toUpperCase()} ${languageNames[lang][code as keyof typeof languageNames.pt]}`} aria-current={code === lang ? 'page' : undefined} class:list={['flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring', { 'text-text-primary': code === lang }]}>
+                  <a href={translatePath(pagePath, code)} data-language-option={code} lang={code === 'pt' ? 'pt-BR' : code} aria-label={`${code.toUpperCase()} ${languageNames[lang][code as keyof typeof languageNames.pt]}`} aria-current={code === lang ? 'page' : undefined} class:list={['flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring', { 'text-text-primary': code === lang }]}>
                     <span class:list={['inline-flex h-6 min-w-7 items-center justify-center rounded border px-1.5 font-mono text-[10px]', { 'border-brand-green text-brand-green': code === lang, 'border-border-line text-text-secondary': code !== lang }]}>{code.toUpperCase()}</span>
                     <span class="flex-1">{languageNames[lang][code as keyof typeof languageNames.pt]}</span>
                     {code === lang && <span aria-hidden="true" class="text-brand-green">✓</span>}
@@ -55,7 +55,7 @@ const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lan
         </div>
       </details>
 
-      <a href="#contact" class="rounded-full bg-brand-green px-4 xl:px-6 py-2 xl:py-2.5 text-xs xl:text-sm font-bold uppercase tracking-wider text-text-on-brand whitespace-nowrap hover:opacity-90 transition-opacity">
+      <a href={`${home}#contact`} class="rounded-full bg-brand-green px-4 xl:px-6 py-2 xl:py-2.5 text-xs xl:text-sm font-bold uppercase tracking-wider text-text-on-brand whitespace-nowrap hover:opacity-90 transition-opacity">
         {t('cta.hire')}
       </a>
     </div>
@@ -78,7 +78,7 @@ const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lan
               <ul class="flex flex-col gap-1">
                 {Object.keys(languages).map((code) => (
                   <li>
-                    <a href={translatePath('/', code)} data-language-option={code} lang={code === 'pt' ? 'pt-BR' : code} aria-label={`${code.toUpperCase()} ${languageNames[lang][code as keyof typeof languageNames.pt]}`} aria-current={code === lang ? 'page' : undefined} class:list={['flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring', { 'text-text-primary': code === lang }]}>
+                    <a href={translatePath(pagePath, code)} data-language-option={code} lang={code === 'pt' ? 'pt-BR' : code} aria-label={`${code.toUpperCase()} ${languageNames[lang][code as keyof typeof languageNames.pt]}`} aria-current={code === lang ? 'page' : undefined} class:list={['flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-text-secondary transition-colors hover:bg-bg-page hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring', { 'text-text-primary': code === lang }]}>
                       <span class:list={['inline-flex h-6 min-w-7 items-center justify-center rounded border px-1.5 font-mono text-[10px]', { 'border-brand-green text-brand-green': code === lang, 'border-border-line text-text-secondary': code !== lang }]}>{code.toUpperCase()}</span>
                       <span class="flex-1">{languageNames[lang][code as keyof typeof languageNames.pt]}</span>
                       {code === lang && <span aria-hidden="true" class="text-brand-green">✓</span>}
@@ -112,15 +112,12 @@ const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lan
     </button>
   </div>
   <nav aria-label={t('nav.mobile')} class="flex flex-col px-6 pt-4 gap-0">
-    <a href="#about" class="mobile-link py-3 border-b border-border-line text-text-primary">{t('nav.about')}</a>
-    <a href="#education" class="mobile-link py-3 border-b border-border-line text-text-primary">{t('nav.education')}</a>
-    <a href="#experience" class="mobile-link py-3 border-b border-border-line text-text-primary">{t('nav.experience')}</a>
-    <a href="#projects" class="mobile-link py-3 border-b border-border-line text-text-primary">{t('nav.projects')}</a>
-    <a href="#services" class="mobile-link py-3 border-b border-border-line text-text-primary">{t('nav.services')}</a>
-    <a href="#contact" class="mobile-link py-3 border-b border-border-line text-text-primary">{t('nav.contact')}</a>
+    {sections.map(section => (
+      <a href={`${home}#${section}`} class="mobile-link py-3 border-b border-border-line text-text-primary">{t(`nav.${section}`)}</a>
+    ))}
   </nav>
   <div class="px-6 pt-4 pb-6">
-    <a href="#contact" class="mobile-link block w-full rounded-full bg-brand-green py-3 text-center text-sm font-bold uppercase tracking-wider text-text-on-brand">
+    <a href={`${home}#contact`} class="mobile-link block w-full rounded-full bg-brand-green py-3 text-center text-sm font-bold uppercase tracking-wider text-text-on-brand">
       {t('cta.hire')}
     </a>
   </div>
@@ -138,12 +135,8 @@ const languageTriggerLabel = `${t('header.changeLanguage')} (${languageNames[lan
 
   // Language picker links preserve the current section anchor.
   document.querySelectorAll<HTMLAnchorElement>('[data-language-option]').forEach(option => {
-    option.addEventListener('click', event => {
-      const targetLang = option.dataset.languageOption;
-      if (!targetLang || !window.location.hash) return;
-
-      event.preventDefault();
-      window.location.href = `/${targetLang}/${window.location.hash}`;
+    option.addEventListener('click', () => {
+      option.hash = window.location.hash;
     });
   });
 

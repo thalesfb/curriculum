@@ -92,3 +92,9 @@ chore: manutenção (deps, configs)
 ```
 
 Exemplo: `feat(i18n): add Spanish translations`
+
+## Estudos de caso do portfólio
+
+Os itens de `caseStudies` em `data/cv.json` aparecem em Projetos e geram páginas estáticas em `/{idioma}/cases/{slug}/`. O mesmo `slug` identifica as versões em português, inglês e espanhol. Cada estudo tem título, área, resumo, introdução e seções traduzidas. O campo opcional `highlight` destaca uma seção.
+
+Ao revisar um estudo, confira o texto e os metadados nas três rotas. Omita nomes de empresas, locais, arquivos internos e referências a clientes. Mantenha o período, a base de comparação e as ressalvas no mesmo parágrafo de cada indicador. O gerador de currículos em PDF ignora `caseStudies`.
