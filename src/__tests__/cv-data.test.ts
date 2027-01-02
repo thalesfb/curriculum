@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import cvData from '../../data/cv.json';
 import { ui } from '../i18n/ui';
 
-const LANGUAGES = ['pt', 'en', 'es'];
+const LANGUAGES = ['pt', 'en', 'es'] as const;
 const ROLES = ['data-engineer', 'backend', 'devops', 'management', 'frontend'];
 
 describe('cv.json schema validation', () => {
@@ -60,7 +60,7 @@ describe('cv.json schema validation', () => {
     for (const text of Object.values(summary)) {
       expect(text).toContain('Python');
       expect(text).toContain('Power BI');
-      expect(text).not.toMatch(/67%|70%/);
+      expect(text).not.toMatch(/67%|70%|34%/);
     }
   });
 
@@ -281,11 +281,23 @@ describe('cv.json schema validation', () => {
     }
   });
 
-  it('keeps CPEL results scoped to the production system', () => {
+  it('keeps CPEL costs per tonne separate from consumption and energy reporting', () => {
     const cpel = cvData.experience.find(entry => entry.company === 'CPEL');
+    const costTerms = {
+      pt: ['estimado', 'por tonelada', 'preços constantes', 'semestres'],
+      en: ['estimated', 'per tonne', 'constant prices', 'first half'],
+      es: ['estimado', 'por tonelada', 'precios constantes', 'semestre'],
+    };
     for (const lang of LANGUAGES) {
       const text = cpel?.bullets.map(bullet => bullet[lang]).join(' ');
-      for (const term of ['67%', '70%', '2023', 'Genesis', 'PostgreSQL', 'Power Query', 'DAX', 'Docker']) {
+      const result = cpel?.bullets.find(bullet => bullet[lang].includes('34%'))?.[lang].toLowerCase();
+      for (const term of [...costTerms[lang], '2023', '2024']) expect(result).toContain(term);
+      const energy = cpel?.bullets.find(bullet => bullet[lang].includes('59'))?.[lang];
+      expect(energy).toContain('Excel');
+      expect(energy).toContain('Power Query');
+      expect(energy).not.toContain('Power BI');
+      expect(text).not.toMatch(/(?:67|70)\s*%/);
+      for (const term of ['VBA', 'Genesis', 'PostgreSQL', 'DAX', 'Docker']) {
         expect(text).toContain(term);
       }
     }

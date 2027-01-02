@@ -360,9 +360,9 @@
       ],
       "bullets": [
         {
-          "pt": "Desenvolvi um sistema de controle de produção para registrar e acompanhar dados operacionais da usina.",
-          "en": "I developed a production control system to record and track the plant’s operational data.",
-          "es": "Desarrollé un sistema de control de producción para registrar y seguir los datos operativos de la planta.",
+          "pt": "Desenvolvi em Excel e VBA um controle de produção que reuniu mais de 1.500 aferições de dosagem de produtos químicos.",
+          "en": "I built a production tracking tool in Excel and VBA that captured over 1,500 chemical dosage measurements.",
+          "es": "Desarrollé en Excel y VBA un control de producción que reunió más de 1.500 mediciones de dosificación química.",
           "roles": [
             "data-engineer",
             "backend",
@@ -371,27 +371,37 @@
           ]
         },
         {
-          "pt": "Criei relatórios de qualidade e produção em Power BI para acompanhar indicadores e apoiar a gestão.",
-          "en": "I created quality and production reports in Power BI to track indicators and support management.",
-          "es": "Creé informes de calidad y producción en Power BI para seguir indicadores y apoyar a la gestión.",
+          "pt": "Com base nos testes físicos, defini dosagens por pedido, orientei os operadores e supervisionei os ajustes. Entre os primeiros semestres de 2023 e 2024, o custo químico estimado por tonelada caiu cerca de 34% a preços constantes.",
+          "en": "I used physical test results to set dosages for each order, guided operators and supervised adjustments. Estimated chemical cost per tonne fell by about 34% at constant prices from the first half of 2023 to the first half of 2024.",
+          "es": "A partir de ensayos físicos, definí las dosis por pedido, orienté a los operadores y supervisé los ajustes. Del primer semestre de 2023 al de 2024, el costo químico estimado por tonelada bajó cerca del 34% a precios constantes.",
+          "roles": [
+            "data-engineer",
+            "backend",
+            "management"
+          ]
+        },
+        {
+          "pt": "Implantei o registro de consumo na estação de tratamento de efluentes e padronizei o preparo de polímero por tipo de papel.",
+          "en": "I introduced consumption tracking at the wastewater treatment plant and standardized polymer preparation by paper type.",
+          "es": "Implementé el registro de consumo en la planta de tratamiento de efluentes y estandaricé la preparación de polímero por tipo de papel.",
           "roles": [
             "data-engineer",
             "management"
           ]
         },
         {
-          "pt": "Desenvolvi dashboards de geração, consumo, venda e economia de energia para análise operacional.",
-          "en": "I developed dashboards for energy generation, consumption, sales, and savings for operational analysis.",
-          "es": "Desarrollé dashboards de generación, consumo, venta y ahorro de energía para el análisis operativo.",
+          "pt": "Automatizei com Power Query a consolidação de 59 relatórios de geração, faturas em PDF e vendas de energia em um painel no Excel.",
+          "en": "I automated the consolidation of 59 generation reports, PDF utility bills and energy sales data in Excel using Power Query.",
+          "es": "Consolidé automáticamente 59 informes de generación, facturas en PDF y ventas de energía en Excel con Power Query.",
           "roles": [
             "data-engineer",
             "management"
           ]
         },
         {
-          "pt": "Integrei dados com Python, SQL, Power Query (M) e DAX para preparar indicadores e analisar tendências no Power BI.",
-          "en": "I integrated data with Python, SQL, Power Query (M), and DAX to prepare indicators and analyze trends in Power BI.",
-          "es": "Integré datos con Python, SQL, Power Query (M) y DAX para preparar indicadores y analizar tendencias en Power BI.",
+          "pt": "Integrei dados com Python e SQL e criei relatórios de produção e qualidade no Power BI com medidas em DAX.",
+          "en": "I integrated data using Python and SQL and built production and quality reports in Power BI with DAX measures.",
+          "es": "Integré datos con Python y SQL y creé informes de producción y calidad en Power BI con medidas en DAX.",
           "roles": [
             "data-engineer",
             "management"
@@ -405,16 +415,6 @@
             "backend",
             "management",
             "data-engineer"
-          ]
-        },
-        {
-          "pt": "Reduzi em 67% o custo químico direto e em 70% o custo de produtos da ETE em 2023 com o sistema de controle de produção integrado a Excel VBA, Power Query (M) e Power BI (DAX).",
-          "en": "I reduced direct chemical costs by 67% and wastewater treatment product costs by 70% in 2023 with the production control system integrated with Excel VBA, Power Query (M), and Power BI (DAX).",
-          "es": "Reduje el costo químico directo en un 67% y el costo de productos de la ETE en un 70% en 2023 con el sistema de control de producción integrado con Excel VBA, Power Query (M) y Power BI (DAX).",
-          "roles": [
-            "data-engineer",
-            "backend",
-            "management"
           ]
         },
         {

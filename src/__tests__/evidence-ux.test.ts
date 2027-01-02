@@ -25,13 +25,13 @@ describe('evidence-led portfolio', () => {
 
   it('keeps scoped results in experience and consistent summaries', () => {
     const cpel = JSON.stringify(cv.experience.find(item => item.company === 'CPEL')?.bullets);
-    for (const term of ['67%', '70%', '2023', 'Genesis', 'PostgreSQL']) expect(cpel).toContain(term);
+    for (const term of ['34%', '2023', '2024', 'Genesis', 'PostgreSQL']) expect(cpel).toContain(term);
     expect(cv.summary.devops.pt).toContain('Ansible');
     const optimizr = JSON.stringify(cv.experience.find(item => item.company === 'OPTIMIZR')?.bullets);
     expect(optimizr).not.toMatch(/DomJuan|DeliServe|\bServe\b/i);
     expect(optimizr).toContain('delivery');
     for (const summary of Object.values(cv.summary)) {
-      for (const text of Object.values(summary)) expect(text).not.toMatch(/70%|67%/);
+      for (const text of Object.values(summary)) expect(text).not.toMatch(/70%|67%|34%/);
     }
   });
 
