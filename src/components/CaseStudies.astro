@@ -1,0 +1,43 @@
+---
+import cv from '../../data/cv.json';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="case-studies" aria-labelledby="case-studies-heading" class="mb-16 max-md:mb-12">
+  <h2 id="case-studies-heading" class="section-heading mb-8 font-display text-4xl font-semibold text-text-primary max-md:text-3xl">
+    {t('section.caseStudies')}
+  </h2>
+  <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
+    {cv.caseStudies.map((study) => (
+      <article data-reveal>
+        <a
+          href={`/${lang}/cases/${study.slug}/`}
+          aria-labelledby={`title-${study.slug} read-${study.slug}`}
+          class="group flex h-full flex-col items-start gap-3 border-t border-border-line pt-5 transition-colors hover:border-brand-green"
+        >
+          <span class="flex items-center gap-2 font-code text-xs uppercase tracking-wider text-text-secondary">
+            <svg aria-hidden="true" class="text-brand-green" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              {study.slug === 'energy'
+                ? <path d="M14 2 4 14h7l-1 8 10-12h-7l1-8Z" />
+                : <path d="M9 3h6M10 3v7l-6 9a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2l-6-9V3M8 14h8" />}
+            </svg>
+            {study.topic[lang]}
+          </span>
+          <h3 id={`title-${study.slug}`} class="font-display text-2xl font-semibold text-balance leading-snug text-text-primary">
+            {study.title[lang]}
+          </h3>
+          <p class="max-w-prose leading-relaxed text-text-secondary">{study.summary[lang]}</p>
+          <span id={`read-${study.slug}`} class="mt-auto inline-flex items-center gap-2 pt-1 text-sm font-semibold text-text-primary underline-offset-4 group-hover:underline">
+            {t('cases.read')}
+            <svg aria-hidden="true" class="text-brand-green motion-safe:transition-transform motion-safe:group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12h16m-6-6 6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

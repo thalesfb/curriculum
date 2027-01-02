@@ -84,11 +84,6 @@ describe('S5 sections - component architecture requirements', () => {
     expect(headerSource).toMatch(/id="hamburger"[^>]*aria-expanded="false"/);
     expect(headerSource).toMatch(/id="hamburger"[^>]*aria-controls="mobile-menu"/);
 
-    // Nav has 6 anchors
-    const anchorMatches = [...headerSource.matchAll(/href="(#(?:about|education|experience|projects|services|contact))"/g)].map(m => m[1]);
-    const uniqueAnchors = [...new Set(anchorMatches)];
-    expect(uniqueAnchors.sort()).toEqual(['#about', '#contact', '#education', '#experience', '#projects', '#services']);
-
     // Hash preservation on language switch
     expect(headerSource).toContain('window.location.hash');
   });
@@ -168,6 +163,7 @@ describe('S5 sections - built output validation', () => {
 
       // Nav com 6 âncoras reais existentes
       for (const anchor of ['about', 'education', 'experience', 'projects', 'services', 'contact']) {
+        expect(html.match(new RegExp(`href="#${anchor}"`, 'g'))?.length).toBeGreaterThanOrEqual(2);
         expect(html, `missing anchor target id="${anchor}" in ${lang}`).toContain(`id="${anchor}"`);
       }
 

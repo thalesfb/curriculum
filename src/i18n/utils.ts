@@ -6,6 +6,11 @@ export function getLangFromUrl(url: URL) {
   return defaultLang;
 }
 
+// Keep the path after the locale when switching between translations.
+export function getPagePath(url: URL) {
+  return '/' + url.pathname.split('/').slice(2).join('/');
+}
+
 export function useTranslations(lang: keyof typeof ui) {
   return function t(key: keyof (typeof ui)[typeof defaultLang]) {
     return ui[lang][key] || ui[defaultLang][key];

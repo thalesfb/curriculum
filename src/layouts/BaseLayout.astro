@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import cvData from '../../data/cv.json';
-import { useTranslations } from '../i18n/utils';
+import { getPagePath, useTranslations } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -13,6 +13,7 @@ const { title, description = 'Portfolio profissional de Thales Ferreira. Full St
 
 const siteUrl = 'https://thalesfb.curriculum.optimizr.site';
 const currentPath = Astro.url.pathname;
+const pagePath = getPagePath(Astro.url);
 const canonicalUrl = `${siteUrl}${currentPath}`;
 const shortLang = (lang.split('-')[0] || 'pt') as 'pt' | 'en' | 'es';
 const t = useTranslations(shortLang);
@@ -45,13 +46,13 @@ const isProd = import.meta.env.PROD;
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <!-- hreflang -->
-  <link rel="alternate" hreflang="pt-BR" href={`${siteUrl}/pt/`}>
-  <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`}>
-  <link rel="alternate" hreflang="es" href={`${siteUrl}/es/`}>
-  <link rel="alternate" hreflang="x-default" href={`${siteUrl}/pt/`}>
+  <link rel="alternate" hreflang="pt-BR" href={`${siteUrl}/pt${pagePath}`}>
+  <link rel="alternate" hreflang="en" href={`${siteUrl}/en${pagePath}`}>
+  <link rel="alternate" hreflang="es" href={`${siteUrl}/es${pagePath}`}>
+  <link rel="alternate" hreflang="x-default" href={`${siteUrl}/pt${pagePath}`}>
 
   <!-- Open Graph -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={pagePath === '/' ? 'website' : 'article'}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonicalUrl}>
@@ -76,7 +77,7 @@ const isProd = import.meta.env.PROD;
     "@type": "Person",
     "name": cvData.personal.name,
     "jobTitle": cvData.personal.titles['data-engineer'][shortLang] ?? cvData.personal.titles['data-engineer'].pt,
-    "url": canonicalUrl,
+    "url": `${siteUrl}/${shortLang}/`,
     "image": `${siteUrl}/img/profile_hero_og.jpg`,
     "email": cvData.personal.email,
     "sameAs": [
@@ -122,14 +123,14 @@ const isProd = import.meta.env.PROD;
 
       const contactFab = document.querySelector('[data-contact-fab]');
       if (contactFab instanceof HTMLAnchorElement) {
-        const controls = Array.from(document.querySelectorAll('main a, main button, main input, main textarea, main select, main summary'));
+        const obstacles = Array.from(document.querySelectorAll('main a, main button, main input, main textarea, main select, main summary, #projects .section-heading'));
         let scheduled = false;
 
         function updateContactFab() {
           scheduled = false;
           const fab = contactFab.getBoundingClientRect();
-          const isCovered = document.activeElement !== contactFab && controls.some((control) => {
-            const rect = control.getBoundingClientRect();
+          const isCovered = document.activeElement !== contactFab && obstacles.some((element) => {
+            const rect = element.getBoundingClientRect();
             return rect.width > 0 && rect.height > 0 &&
               rect.left < fab.right + 8 && rect.right > fab.left - 8 &&
               rect.top < fab.bottom + 8 && rect.bottom > fab.top - 8;

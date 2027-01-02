@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import CaseStudies from './CaseStudies.astro';
 import cvData from '../../data/cv.json';
 
 const lang = getLangFromUrl(Astro.url);
@@ -47,6 +48,8 @@ const repositoryUrl = (repo: string) => repo.startsWith('http') ? repo : `https:
 
 <section class="bg-bg-card py-20 max-lg:py-16 max-md:py-12" id="projects">
   <div class="mx-auto max-w-[1440px] px-20 max-xl:px-12 max-md:px-6">
+    <CaseStudies />
+
     <h2 class="section-heading mb-12 font-display text-4xl font-semibold text-text-primary max-md:text-3xl max-md:mb-8">{t('section.projects')}</h2>
 
     <div data-reveal class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
