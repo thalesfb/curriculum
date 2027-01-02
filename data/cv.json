@@ -360,9 +360,9 @@
       ],
       "bullets": [
         {
-          "pt": "Desenvolvi em Excel e VBA um controle de produção que reuniu mais de 1.500 aferições de dosagem de produtos químicos.",
-          "en": "I built a production tracking tool in Excel and VBA that captured over 1,500 chemical dosage measurements.",
-          "es": "Desarrollé en Excel y VBA un control de producción que reunió más de 1.500 mediciones de dosificación química.",
+          "pt": "Criei um formulário em Excel e VBA com mais de 1.500 medições. Converti a dosagem em kg por tonelada de papel, acompanhei o consumo junto aos testes físicos e escrevi instruções de ajuste.",
+          "en": "I built an Excel and VBA form that captured over 1,500 measurements. I converted pump settings to kilograms per tonne of paper, tracked consumption alongside physical test results and wrote instructions for adjusting doses.",
+          "es": "Creé un formulario en Excel y VBA con más de 1.500 mediciones. Convertí la dosificación a kg por tonelada de papel, comparé el consumo con los ensayos físicos y redacté instrucciones para ajustar las dosis.",
           "roles": [
             "data-engineer",
             "backend",
@@ -371,9 +371,9 @@
           ]
         },
         {
-          "pt": "Com base nos testes físicos, defini dosagens por pedido, orientei os operadores e supervisionei os ajustes. Entre os primeiros semestres de 2023 e 2024, o custo químico estimado por tonelada caiu cerca de 34% a preços constantes.",
-          "en": "I used physical test results to set dosages for each order, guided operators and supervised adjustments. Estimated chemical cost per tonne fell by about 34% at constant prices from the first half of 2023 to the first half of 2024.",
-          "es": "A partir de ensayos físicos, definí las dosis por pedido, orienté a los operadores y supervisé los ajustes. Del primer semestre de 2023 al de 2024, el costo químico estimado por tonelada bajó cerca del 34% a precios constantes.",
+          "pt": "Calculei no Power Query o custo químico médio por tonelada. A preços constantes, caiu cerca de 34% do primeiro semestre de 2023 ao de 2024, com mudanças nos produtos, na dosagem, nos testes e na operação.",
+          "en": "I used Power Query to calculate average chemical cost per tonne. At constant prices, it fell by about 34% from the first half of 2023 to the first half of 2024 as products, dosing, testing and operating practices changed.",
+          "es": "Calculé en Power Query el costo químico medio por tonelada. A precios constantes, bajó cerca del 34% del primer semestre de 2023 al de 2024, con cambios en los productos, la dosificación, los ensayos y la operación.",
           "roles": [
             "data-engineer",
             "backend",
@@ -381,50 +381,51 @@
           ]
         },
         {
-          "pt": "Implantei o registro de consumo na estação de tratamento de efluentes e padronizei o preparo de polímero por tipo de papel.",
-          "en": "I introduced consumption tracking at the wastewater treatment plant and standardized polymer preparation by paper type.",
-          "es": "Implementé el registro de consumo en la planta de tratamiento de efluentes y estandaricé la preparación de polímero por tipo de papel.",
-          "roles": [
-            "data-engineer",
-            "management"
-          ]
-        },
-        {
-          "pt": "Automatizei com Power Query a consolidação de 59 relatórios de geração, faturas em PDF e vendas de energia em um painel no Excel.",
-          "en": "I automated the consolidation of 59 generation reports, PDF utility bills and energy sales data in Excel using Power Query.",
-          "es": "Consolidé automáticamente 59 informes de generación, facturas en PDF y ventas de energía en Excel con Power Query.",
-          "roles": [
-            "data-engineer",
-            "management"
-          ]
-        },
-        {
-          "pt": "Integrei dados com Python e SQL e criei relatórios de produção e qualidade no Power BI com medidas em DAX.",
-          "en": "I integrated data using Python and SQL and built production and quality reports in Power BI with DAX measures.",
-          "es": "Integré datos con Python y SQL y creé informes de producción y calidad en Power BI con medidas en DAX.",
-          "roles": [
-            "data-engineer",
-            "management"
-          ]
-        },
-        {
-          "pt": "Desenvolvi o ERP integrado com Django/DRF, React/TypeScript e PostgreSQL, incluindo integrações com o Genesis para clientes, fornecedores, produtos, pedidos e notas fiscais.",
-          "en": "I developed the integrated ERP with Django/DRF, React/TypeScript, and PostgreSQL, including Genesis integrations for customers, suppliers, products, orders, and invoices.",
-          "es": "Desarrollé el ERP integrado con Django/DRF, React/TypeScript y PostgreSQL, con integraciones Genesis para clientes, proveedores, productos, pedidos y facturas.",
-          "roles": [
-            "backend",
-            "management",
-            "data-engineer"
-          ]
-        },
-        {
-          "pt": "Disponibilizei serviços do ERP em contêineres Docker para executar o backend e as interfaces da aplicação.",
-          "en": "I ran ERP services in Docker containers for the application backend and interfaces.",
-          "es": "Ejecuté servicios del ERP en contenedores Docker para el backend y las interfaces de la aplicación.",
+          "pt": "Em 2023, para o mesmo tipo de papel, a diferença de consumo em kg/t entre o pior e o melhor caso foi de cerca de 67%. Ponderei as medições pela produção de cada gramatura.",
+          "en": "In 2023, the difference in consumption (kg/t) between the worst and best cases for the same paper type was about 67%. I weighted the readings by production volume for each paper basis weight.",
+          "es": "En 2023, para el mismo tipo de papel, la diferencia de consumo en kg/t entre el peor y el mejor caso fue de cerca del 67%. Ponderé las mediciones por la producción de cada gramaje.",
           "roles": [
             "data-engineer",
             "backend",
-            "devops"
+            "management"
+          ]
+        },
+        {
+          "pt": "Implantei o registro do consumo de dois produtos no tratamento de efluentes. O consumo nessa etapa caiu cerca de 70% entre os períodos de dezembro de 2023 a fevereiro de 2024 e de março a maio de 2024. A maior parte da queda veio da transferência de um produto para outra etapa.",
+          "en": "I set up tracking for two products in wastewater treatment. Recorded consumption at this stage fell by about 70% from Dec 2023–Feb 2024 to Mar–May 2024. Moving one product to another stage accounted for most of the drop.",
+          "es": "Implementé el registro del consumo de dos productos en el tratamiento de efluentes. El consumo en esa etapa bajó cerca del 70% entre los períodos de diciembre de 2023 a febrero de 2024 y de marzo a mayo de 2024. La mayor parte de la caída se debió al traslado de un producto a otra etapa.",
+          "roles": [
+            "data-engineer",
+            "management"
+          ]
+        },
+        {
+          "pt": "Com o Power Query no Excel, automatizei a consolidação de 59 relatórios de geração de energia, faturas em PDF e vendas. Tratei a falta de leituras em 3,3% das horas.",
+          "en": "I used Power Query in Excel to combine 59 power generation reports, PDF bills and energy sales data automatically. I handled missing readings for 3.3% of the hours.",
+          "es": "Automaticé en Excel con Power Query la consolidación de 59 informes de generación eléctrica, facturas en PDF y ventas. Traté la falta de lecturas en el 3,3% de las horas.",
+          "roles": [
+            "data-engineer",
+            "management"
+          ]
+        },
+        {
+          "pt": "Consolidei 75 planilhas mensais de produção no Power BI, com 2.283 dias seguidos sem datas ausentes ou repetidas.",
+          "en": "I combined 75 monthly production spreadsheets in Power BI, covering 2,283 consecutive days with no missing or duplicate dates.",
+          "es": "Consolidé 75 hojas de cálculo mensuales de producción en Power BI, con 2.283 días consecutivos sin fechas faltantes ni duplicadas.",
+          "roles": [
+            "data-engineer",
+            "management"
+          ]
+        },
+        {
+          "pt": "Desenvolvi uma API em Python e Django para ler dados do sistema legado e um ERP web com Django, React e PostgreSQL.",
+          "en": "I developed a Python and Django API to read data from the legacy system and a web ERP application using Django, React and PostgreSQL.",
+          "es": "Desarrollé una API en Python y Django para leer datos del sistema anterior y un ERP web con Django, React y PostgreSQL.",
+          "roles": [
+            "data-engineer",
+            "backend",
+            "devops",
+            "management"
           ]
         }
       ]

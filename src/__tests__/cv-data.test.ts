@@ -281,25 +281,53 @@ describe('cv.json schema validation', () => {
     }
   });
 
-  it('keeps CPEL costs per tonne separate from consumption and energy reporting', () => {
-    const cpel = cvData.experience.find(entry => entry.company === 'CPEL');
-    const costTerms = {
-      pt: ['estimado', 'por tonelada', 'preços constantes', 'semestres'],
-      en: ['estimated', 'per tonne', 'constant prices', 'first half'],
-      es: ['estimado', 'por tonelada', 'precios constantes', 'semestre'],
+  it.each(LANGUAGES)('distinguishes average cost, consumption extremes and transfers in %s', lang => {
+    const entries = cvData.experience.find(entry => entry.company === 'CPEL')!.bullets;
+    const bullets = entries.map(bullet => bullet[lang].toLowerCase());
+    const terms = {
+      pt: {
+        cost: ['médio', 'por tonelada', 'preços constantes', 'semestre'],
+        range: ['diferença', 'consumo', 'pior', 'melhor', 'gramatura'],
+        treatment: ['efluentes', 'dois produtos', 'maior parte', 'outra etapa'],
+      },
+      en: {
+        cost: ['average', 'per tonne', 'constant prices', 'first half'],
+        range: ['difference', 'consumption', 'worst', 'best', 'basis weight'],
+        treatment: ['wastewater', 'two products', 'most', 'another stage'],
+      },
+      es: {
+        cost: ['medio', 'por tonelada', 'precios constantes', 'semestre'],
+        range: ['diferencia', 'consumo', 'peor', 'mejor', 'gramaje'],
+        treatment: ['efluentes', 'dos productos', 'mayor parte', 'otra etapa'],
+      },
+    }[lang];
+    const metrics = {
+      '34%': [...terms.cost, '2023', '2024'],
+      '67%': [...terms.range, 'kg/t', '2023'],
+      '70%': [...terms.treatment, '2023', '2024'],
     };
-    for (const lang of LANGUAGES) {
-      const text = cpel?.bullets.map(bullet => bullet[lang]).join(' ');
-      const result = cpel?.bullets.find(bullet => bullet[lang].includes('34%'))?.[lang].toLowerCase();
-      for (const term of [...costTerms[lang], '2023', '2024']) expect(result).toContain(term);
-      const energy = cpel?.bullets.find(bullet => bullet[lang].includes('59'))?.[lang];
-      expect(energy).toContain('Excel');
-      expect(energy).toContain('Power Query');
-      expect(energy).not.toContain('Power BI');
-      expect(text).not.toMatch(/(?:67|70)\s*%/);
-      for (const term of ['VBA', 'Genesis', 'PostgreSQL', 'DAX', 'Docker']) {
-        expect(text).toContain(term);
-      }
+    for (const [percentage, expected] of Object.entries(metrics)) {
+      const matches = bullets.filter(text => text.includes(percentage));
+      expect(matches).toHaveLength(1);
+      for (const term of expected) expect(matches[0]).toContain(term);
+      expect(matches[0]).not.toContain('erp');
+    }
+  });
+
+  it.each(LANGUAGES)('keeps energy, production and ERP development separate in %s', lang => {
+    const bullets = cvData.experience.find(entry => entry.company === 'CPEL')!.bullets.map(b => b[lang]);
+    const energy = bullets.find(text => text.includes('59'));
+    for (const term of ['Excel', 'Power Query', 'PDF']) expect(energy).toContain(term);
+    expect(energy).not.toContain('Power BI');
+    const production = bullets.find(text => text.includes('Power BI'));
+    expect(production).toContain('75');
+    expect(production).toMatch(/2[.,]283/);
+    const software = bullets.filter(text => text.includes('ERP'));
+    expect(software).toHaveLength(1);
+    expect(software[0]).toMatch(/desenvolvi|developed|desarrollé/i);
+    expect(software[0]).not.toMatch(/%|implant|deploy|fábrica|factory|produção|production|producción/i);
+    for (const term of ['VBA', 'API', 'Django', 'React', 'PostgreSQL']) {
+      expect(bullets.join(' ')).toContain(term);
     }
   });
 
